@@ -1,0 +1,43 @@
+# PostgreSQL for the F1 telemetry analytics project.
+# Server settings are fixed here so every machine benchmarks the same configuration.
+services:
+  db:
+    image: postgres:16.16
+    container_name: f1db
+    environment:
+      POSTGRES_USER: f1
+      POSTGRES_PASSWORD: f1
+      POSTGRES_DB: f1
+      TZ: UTC
+      PGTZ: UTC
+    ports:
+      - "${PGPORT:-5432}:5432"
+    shm_size: 1g            # parallel workers use /dev/shm; Docker's 64 MB default is too small
+    command:
+      - postgres
+      - -c
+      - shared_buffers=1GB
+      - -c
+      - effective_cache_size=4GB
+      - -c
+      - work_mem=64MB
+      - -c
+      - maintenance_work_mem=512MB
+      - -c
+      - max_parallel_workers_per_gather=2
+      - -c
+      - random_page_cost=1.1   # SSD storage
+      - -c
+      - jit=off                # JIT compile time adds noise to sub-second benchmarks
+      - -c
+      - timezone=UTC
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U f1 -d postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  pgdata:
