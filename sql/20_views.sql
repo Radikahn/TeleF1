@@ -57,3 +57,25 @@ SELECT d.driverid,
   JOIN results x USING (driverid)
   JOIN races r USING (raceid)
  GROUP BY d.driverid, d.code, d.forename, d.surname, d.nationality;
+
+-- Cleaned copies of two Ergast tables, for analysis. The tables themselves stay as published.
+-- docs/data-preparation.md explains each rule.
+
+-- Pit stops without red flags. When a race is stopped, the cars wait in the pit lane and Ergast records
+-- the whole wait as a pit stop. No stop lasts between 162 s and 387 s, so a 5-minute limit splits the two.
+DROP VIEW IF EXISTS v_clean_pitstops;
+CREATE VIEW v_clean_pitstops AS
+SELECT raceid, driverid, stop, lap, milliseconds
+  FROM pitstops
+ WHERE milliseconds < 300000;
+
+-- Results with two repairs:
+--   position  filled from positiontext where only the text copy has it (2 rows)
+--   grid      NULL instead of 0, which means a pit-lane start or no start, not a place ahead of pole
+DROP VIEW IF EXISTS v_clean_results;
+CREATE VIEW v_clean_results AS
+SELECT resultid, raceid, driverid, constructorid,
+       nullif(grid, 0)                                                        AS grid,
+       coalesce(position, CASE WHEN positiontext ~ '^\d+$' THEN positiontext::integer END) AS position,
+       laps, points, milliseconds, statusid
+  FROM results;
