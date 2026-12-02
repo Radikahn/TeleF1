@@ -5,7 +5,7 @@ DBUSER ?= f1
 
 # Targets are commands, not files. Without this, `make app` or `make bench` would do nothing
 # once app/ and bench/ directories exist ("is up to date").
-.PHONY: help up down reset psql download load sql telemetry bench charts concurrency app
+.PHONY: help up down reset psql download load sql telemetry bench charts analysis concurrency app demo
 
 
 help:  ## list targets
@@ -20,7 +20,7 @@ down:
 reset:
 	docker compose down -v
 
-psql:  ## open psql; DBUSER=steward_anna or steward_ben for a non-superuser session
+psql:  ## open psql; DBUSER=alice or bob for a non-superuser session
 	docker compose exec db psql -U $(DBUSER) -d f1
 
 download:  ## fetch the Ergast dump (pinned commit)
@@ -44,5 +44,19 @@ bench: up  ## run experiments X1–X5 (needs a fresh `make load telemetry`) → 
 charts:  ## draw results/charts/*.png and results/tables/*.{png,md} from results/*.csv
 	uv run python -m bench.charts
 
+analysis: up  ## check data quality, run the statistical tests and draw their charts → results/
+	uv run python -m analysis.run
+
 concurrency: up  ## two non-superusers at once: parallel queries, MVCC, lost update, deadlock
 	uv run python -m demo.concurrency $(ARGS)
+
+# reinstall only when the lock file changes
+app/frontend/node_modules: app/frontend/bun.lock
+	cd app/frontend && bun install --frozen-lockfile && touch node_modules
+
+app: up app/frontend/node_modules  ## build and start the web app on http://localhost:8000
+	cd app/frontend && bun --bun run build
+	uv run uvicorn app.main:app --port 8000
+
+demo:  ## start everything for the live demo (database, frontend, backend) and open the browser
+	./scripts/demo.sh
