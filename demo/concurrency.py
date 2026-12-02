@@ -9,6 +9,9 @@ Each user has its own connection and thread. Every step is real SQL, printed in 
 the user who ran it. A third connection only watches pg_stat_activity. Nothing here connects as
 the superuser. Each scene checks its outcome, and the script exits non-zero if one is wrong.
 
+Every step is reported as an event (see emit). The terminal prints events; the web app (app/main.py)
+collects the same ones.
+
 Usage:  uv run python -m demo.concurrency [--pause] [--scene 1,3]
 Needs:  make load telemetry  (or `make sql` on an existing database, to create the two users)
 """
@@ -20,14 +23,43 @@ import os
 import sys
 import threading
 import time
+from collections.abc import Callable, Iterator
 from concurrent.futures import Future, ThreadPoolExecutor
+from contextlib import contextmanager
 
 import psycopg
 from psycopg import errors
 
 WIDTH = 58                       # characters per user column
 T0 = time.perf_counter()
-PRINT_LOCK = threading.Lock()
+EMIT_LOCK = threading.Lock()
+
+
+def print_event(e: dict) -> None:
+    """The terminal view: one column per user, everything else across the full width."""
+    match e["kind"]:
+        case "step":
+            for i, line in enumerate(e["text"].split("\n")):
+                stamp = f"{e['t']:7.3f}s" if i == 0 else " " * 8
+                print(f"{stamp}  {' ' * (WIDTH * e['column'])}{line}", flush=True)
+        case "sessions":
+            print(f"\n          pg_stat_activity: {e['text']}")
+            for s in e["sessions"]:
+                note = f"waiting for a lock held by pid {s['blocked_by']}" if s["blocked_by"] else ""
+                print(f"            pid {s['pid']:<6} {s['user']:<13} {s['state']:<20} {note}".rstrip())
+            print(flush=True)
+        case "check":
+            print(f"\n  {'PASS' if e['ok'] else 'FAIL'}  {e['text']}\n")
+        case "note":
+            print(f"  {e['text']}\n")
+
+
+sink: Callable[[dict], None] = print_event      # where events go; the web app swaps in its own
+
+
+def emit(kind: str, text: str, **details) -> None:
+    with EMIT_LOCK:
+        sink({"kind": kind, "text": text, "t": time.perf_counter() - T0, **details})
 
 
 def connect(user: str, app: str) -> psycopg.Connection:
@@ -47,10 +79,7 @@ class User:
         self.thread = ThreadPoolExecutor(max_workers=1)
 
     def say(self, text: str) -> None:
-        with PRINT_LOCK:
-            for i, line in enumerate(text.split("\n")):
-                stamp = f"{time.perf_counter() - T0:7.3f}s" if i == 0 else " " * 8
-                print(f"{stamp}  {' ' * (WIDTH * self.column)}{line}", flush=True)
+        emit("step", text, column=self.column)
 
     def _run(self, sql: str, show: str | None):
         self.say(f"> {show or sql}")
@@ -89,17 +118,15 @@ class Watcher:
             "FROM pg_stat_activity WHERE pid = ANY(%s) ORDER BY pid", (self.pids,)).fetchall()
 
     def wait_until(self, condition, what: str, timeout: float = 10) -> list[tuple]:
-        """Poll until the sessions meet a condition, then print that snapshot."""
+        """Poll until the sessions meet a condition, then report that snapshot."""
         deadline = time.perf_counter() + timeout
         while time.perf_counter() < deadline:
             rows = self.sessions()
             if condition(rows):
-                with PRINT_LOCK:
-                    print(f"\n          pg_stat_activity: {what}")
-                    for pid, user, state, wait, blockers in rows:
-                        note = f"waiting for a lock held by pid {blockers[0]}" if blockers else ""
-                        print(f"            pid {pid:<6} {user:<13} {state:<20} {note}".rstrip())
-                    print(flush=True)
+                emit("sessions", what, sessions=[
+                    {"pid": pid, "user": user, "state": state,
+                     "blocked_by": blockers[0] if blockers else None}
+                    for pid, user, state, _wait, blockers in rows])
                 return rows
             time.sleep(0.005)
         raise AssertionError(f"never observed: {what}")
@@ -110,7 +137,7 @@ class Watcher:
 
 
 def check(ok: bool, text: str) -> None:
-    print(f"\n  {'PASS' if ok else 'FAIL'}  {text}")
+    emit("check", text, ok=ok)
     if not ok:
         raise AssertionError(text)
 
@@ -127,7 +154,7 @@ def read_points(driver: str, suffix: str = "") -> str:
     return f"SELECT points FROM demo.penalty_points WHERE driverid = {driver}{suffix}"
 
 
-def reset_points(user: User) -> None:
+def reset_points(user: User | Watcher) -> None:
     user.conn.execute("UPDATE demo.penalty_points SET points = 3")
 
 
@@ -140,7 +167,6 @@ def scene_queries(a: User, b: User, watch: Watcher) -> None:
         _, is_super = u.run("SELECT current_user, rolsuper FROM pg_roles WHERE rolname = current_user",
                             "SELECT current_user, rolsuper ...")[0]
         check(not is_super, f"{u.name} is not a superuser (backend pid {u.pid})")
-    print()
 
     query = {
         a: ("SELECT d.code, round(avg(t.speed), 1) FROM telemetry_sample t JOIN drivers d USING (driverid) "
@@ -165,7 +191,6 @@ def scene_queries(a: User, b: User, watch: Watcher) -> None:
     took = ", ".join(f"{u.name} {1000 * (e - s):.0f} ms" for u, (s, e) in span.items())
     check(overlap > 0, f"the queries overlapped for {1000 * overlap:.0f} ms ({took})")
 
-    print()
     a.run("BEGIN")
     try:
         a.run("DELETE FROM laptimes WHERE raceid = 1100")
@@ -196,8 +221,8 @@ def scene_mvcc(a: User, b: User, watch: Watcher) -> None:
 
 
 def scene_lost_update(a: User, b: User, watch: Watcher) -> None:
-    print("  Start: 3 points. Anna adds 2, Ben adds 3. The correct total is 8.\n")
-    print("  -- without a lock: both read first, then both write\n")
+    emit("note", "Start: 3 points. Alice adds 2, Bob adds 3. The correct total is 8.")
+    emit("note", "Without a lock: both read first, then both write")
     reset_points(a)
     a.run("BEGIN")
     b.run("BEGIN")
@@ -208,9 +233,9 @@ def scene_lost_update(a: User, b: User, watch: Watcher) -> None:
               f"UPDATE penalty_points SET points = {seen + add}  ({seen} + {add})")
         u.run("COMMIT")
     final = points(a, VER)
-    check(final == 6, f"LOST UPDATE: the total is {final}, not 8. Anna's 2 points vanished")
+    check(final == 6, f"LOST UPDATE: the total is {final}, not 8. Alice's 2 points vanished")
 
-    print("\n  -- with a row lock: SELECT ... FOR UPDATE\n")
+    emit("note", "With a row lock: SELECT ... FOR UPDATE")
     reset_points(a)
     a.run("BEGIN")
     b.run("BEGIN")
@@ -225,7 +250,7 @@ def scene_lost_update(a: User, b: User, watch: Watcher) -> None:
           f"UPDATE penalty_points SET points = {seen_b + 3}  ({seen_b} + 3)")
     b.run("COMMIT")
     final = points(a, VER)
-    check(final == 8, f"the total is {final}: Ben waited, then read Anna's committed value")
+    check(final == 8, f"the total is {final}: Bob waited, then read Alice's committed value")
 
 
 def scene_deadlock(a: User, b: User, watch: Watcher) -> None:
@@ -251,7 +276,6 @@ def scene_deadlock(a: User, b: User, watch: Watcher) -> None:
         except errors.DeadlockDetected:
             victim = u
     check(victim is not None, f"PostgreSQL found the cycle and aborted {victim.name if victim else '?'}")
-    print()
     survivor = b if victim is a else a
     survivor.run("COMMIT")
     victim.run("ROLLBACK")
@@ -272,6 +296,23 @@ SCENES = {
 }
 
 
+@contextmanager
+def connected() -> Iterator[tuple[User, User, Watcher]]:
+    """The two users and the watcher, with the penalty points put back afterwards."""
+    a, b = User("alice", 0), User("bob", 1)
+    watch = Watcher([a, b])
+    try:
+        yield a, b, watch
+    finally:
+        # If a scene stopped early, a statement may still be waiting on a lock: cancel it, then
+        # close, which rolls back any open transaction.
+        for u in (a, b):
+            u.conn.cancel_safe()
+            u.close()
+        reset_points(watch)
+        watch.conn.close()
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     ap.add_argument("--pause", action="store_true", help="wait for Enter before each scene")
@@ -284,32 +325,25 @@ def main() -> None:
         ap.error(f"--scene takes numbers from {min(SCENES)} to {max(SCENES)}")
 
     try:
-        a, b = User("steward_anna", 0), User("steward_ben", 1)
+        with connect("alice", "preflight") as conn:
+            has_telemetry = conn.execute("SELECT EXISTS (SELECT FROM telemetry_sample)").fetchone()[0]
     except psycopg.OperationalError as exc:
         sys.exit(f"could not connect: {exc}\nIs the database up, and has `make sql` created the two users?")
-    watch = Watcher([a, b])
-    if not a.conn.execute("SELECT EXISTS (SELECT FROM telemetry_sample)").fetchone()[0]:
+    if not has_telemetry:
         sys.exit("telemetry_sample is empty: run `make telemetry` first")
 
     failed = False
     try:
-        for n, title, scene in scenes:
-            if args.pause:
-                input(f"\n[Enter] for scene {n}: {title} ")
-            print(f"\n{'=' * 118}\nScene {n}. {title}\n{'=' * 118}")
-            print(f"{'':10}{a.name + f' (pid {a.pid})':<{WIDTH}}{b.name} (pid {b.pid})\n")
-            scene(a, b, watch)
-        reset_points(a)
+        with connected() as (a, b, watch):
+            for n, title, scene in scenes:
+                if args.pause:
+                    input(f"\n[Enter] for scene {n}: {title} ")
+                print(f"\n{'=' * 118}\nScene {n}. {title}\n{'=' * 118}")
+                print(f"{'':10}{a.name + f' (pid {a.pid})':<{WIDTH}}{b.name} (pid {b.pid})\n")
+                scene(a, b, watch)
     except AssertionError as exc:
         failed = True
         print(f"\nStopped: {exc}", file=sys.stderr)
-    finally:
-        # If a scene stopped early, a statement may still be waiting on a lock: cancel it, then
-        # close, which rolls back any open transaction.
-        for u in (a, b):
-            u.conn.cancel_safe()
-            u.close()
-        watch.conn.close()
     sys.exit(1 if failed else 0)
 
 
