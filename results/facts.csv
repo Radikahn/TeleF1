@@ -1,0 +1,8 @@
+experiment,fact,value
+X1,laptimes rows,562507
+X1,laptimes heap bytes,33890304
+X3,telemetry rows,8865803
+X3,telemetry heap bytes,748756992
+X3,telemetry ts correlation,1.0000
+X4,shuffled ts correlation,0.0060
+X4,shuffled heap bytes,749207552

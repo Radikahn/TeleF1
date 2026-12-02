@@ -1,0 +1,13 @@
+experiment,config,index,method,build_ms,size_bytes
+X1,+ B+-tree (driverid),bx_lt_driver,btree,55.8,3973120
+X1,"+ B+-tree (driverid, raceid)",bx_lt_driver_race,btree,57.6,3997696
+X2,B+-tree,bx_lt_ms_btree,btree,56.3,5554176
+X2,hash,bx_lt_ms_hash,hash,203.1,17129472
+X3,B+-tree (ts),bx_ts_btree,btree,682.5,195493888
+X3,"BRIN (ts), 128 pages/range",bx_ts_brin128,brin,472.1,40960
+X3,"BRIN (ts), 16 pages/range",bx_ts_brin16,brin,465.9,212992
+X4,B+-tree (ts),bx_tsh_btree,btree,1046.1,195493888
+X4,"BRIN (ts), 128 pages/range",bx_tsh_brin128,brin,453.4,40960
+X4,"BRIN (ts), forced",bx_tsh_brin128,brin,444.7,40960
+X5,"+ B+-tree (driverid, raceid, lap)",bx_lt_drl,btree,79.6,17768448
+X5,"+ B+-tree (driverid, raceid, lap, milliseconds)",bx_lt_drlm,btree,81.4,17768448
