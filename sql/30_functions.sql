@@ -88,3 +88,64 @@ BEGIN
      ORDER BY 4, 2;                                              -- ts, then driver
 END;
 $$;
+
+-- fn_stint_pace(raceid, driverid)
+-- Splits a driver's race into stints at their pit stops and returns each stint's pace.
+-- Excluded from the pace figures: lap 1 (standing start), in-laps (the lap the driver pitted)
+-- and out-laps (the lap after). The median resists safety-car laps better than the average.
+DROP FUNCTION IF EXISTS fn_stint_pace(integer, integer);
+CREATE FUNCTION fn_stint_pace(p_raceid integer, p_driverid integer)
+RETURNS TABLE (stint integer, first_lap integer, last_lap integer, laps_used integer,
+               avg_ms numeric, median_ms double precision, best_ms integer)
+LANGUAGE sql STABLE
+AS $$
+    WITH stops AS (
+        SELECT p.lap FROM pitstops p WHERE p.raceid = p_raceid AND p.driverid = p_driverid
+    ),
+    laps AS (
+        SELECT l.lap, l.milliseconds,
+               1 + (SELECT count(*) FROM stops s WHERE s.lap < l.lap)::integer AS stint_no,
+               (l.lap = 1
+                OR l.lap IN (SELECT lap FROM stops)
+                OR l.lap - 1 IN (SELECT lap FROM stops))                       AS excluded
+          FROM laptimes l
+         WHERE l.raceid = p_raceid AND l.driverid = p_driverid
+    )
+    SELECT stint_no,
+           min(lap),
+           max(lap),
+           (count(*) FILTER (WHERE NOT excluded))::integer,
+           round(avg(milliseconds) FILTER (WHERE NOT excluded), 1),
+           percentile_cont(0.5) WITHIN GROUP (ORDER BY milliseconds) FILTER (WHERE NOT excluded),
+           min(milliseconds) FILTER (WHERE NOT excluded)
+      FROM laps
+     GROUP BY stint_no
+     ORDER BY stint_no;
+$$;
+
+-- fn_gap_to_leader(raceid, lap)
+-- Running order at the end of a lap: each driver's elapsed race time (window SUM over their
+-- lap times), the gap to the leader and the interval to the car ahead.
+DROP FUNCTION IF EXISTS fn_gap_to_leader(integer, integer);
+CREATE FUNCTION fn_gap_to_leader(p_raceid integer, p_lap integer)
+RETURNS TABLE (pos integer, driverid integer, code varchar, elapsed_ms bigint,
+               gap_ms bigint, interval_ms bigint)
+LANGUAGE sql STABLE
+AS $$
+    WITH elapsed AS (
+        SELECT l.driverid, l.lap, l.position,
+               sum(l.milliseconds) OVER (PARTITION BY l.driverid ORDER BY l.lap) AS elapsed
+          FROM laptimes l
+         WHERE l.raceid = p_raceid AND l.lap <= p_lap
+    )
+    SELECT (row_number() OVER (ORDER BY e.elapsed))::integer,
+           e.driverid,
+           d.code,
+           e.elapsed,
+           e.elapsed - min(e.elapsed) OVER (),
+           e.elapsed - lag(e.elapsed) OVER (ORDER BY e.elapsed)
+      FROM elapsed e
+      JOIN drivers d ON d.driverid = e.driverid
+     WHERE e.lap = p_lap
+     ORDER BY e.elapsed;
+$$;

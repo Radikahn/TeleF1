@@ -1,0 +1,47 @@
+experiment,config,query,exec_median_ms,exec_p95_ms,exec_min_ms,exec_max_ms,wall_median_ms,wall_p95_ms,plan,rows_from_scan,shared_hit_blocks,shared_read_blocks,exact_heap_blocks,lossy_heap_blocks,rows_removed_by_recheck,rows_removed_by_filter,heap_fetches,has_sort,plan_file
+X1,"PK only (raceid, driverid, lap)",driver's career (driverid = 1),5.713,6.163,5.601,6.163,7.987,8.975,Gather > Seq Scan,18951,4137,0,0,0,0,543555,0,False,results/plans/X1/pk_only__raceid__driverid__lap__driver_s_career__driverid___1.json
+X1,"PK only (raceid, driverid, lap)",driver in one race,0.008,0.013,0.007,0.013,0.22,0.382,Index Scan,58,5,0,0,0,0,0,0,False,results/plans/X1/pk_only__raceid__driverid__lap__driver_in_one_race.json
+X1,"PK only (raceid, driverid, lap)",one race (raceid = 1100),0.065,0.178,0.055,0.178,0.511,0.672,Index Scan,995,29,0,0,0,0,0,0,False,results/plans/X1/pk_only__raceid__driverid__lap__one_race__raceid___1100.json
+X1,+ B+-tree (driverid),driver's career (driverid = 1),1.003,1.106,0.975,1.106,6.348,8.209,Index Scan,18951,486,0,0,0,0,0,0,False,results/plans/X1/b__tree__driverid__driver_s_career__driverid___1.json
+X1,+ B+-tree (driverid),driver in one race,0.008,0.012,0.007,0.012,0.236,0.343,Index Scan,58,5,0,0,0,0,0,0,False,results/plans/X1/b__tree__driverid__driver_in_one_race.json
+X1,+ B+-tree (driverid),one race (raceid = 1100),0.06,0.063,0.058,0.063,0.495,0.544,Index Scan,995,29,0,0,0,0,0,0,False,results/plans/X1/b__tree__driverid__one_race__raceid___1100.json
+X1,"+ B+-tree (driverid, raceid)",driver's career (driverid = 1),0.951,3.693,0.917,3.693,6.762,7.92,Bitmap Heap Scan > Bitmap Index Scan,18951,487,0,468,0,0,0,0,False,results/plans/X1/b__tree__driverid__raceid__driver_s_career__driverid___1.json
+X1,"+ B+-tree (driverid, raceid)",driver in one race,0.007,0.009,0.007,0.009,0.233,0.4,Index Scan,58,5,0,0,0,0,0,0,False,results/plans/X1/b__tree__driverid__raceid__driver_in_one_race.json
+X1,"+ B+-tree (driverid, raceid)",one race (raceid = 1100),0.055,0.061,0.054,0.061,0.482,0.613,Index Scan,995,29,0,0,0,0,0,0,False,results/plans/X1/b__tree__driverid__raceid__one_race__raceid___1100.json
+X2,no index,equality (= 95000),5.928,6.489,5.792,6.489,6.253,6.566,Gather > Seq Scan,18,4137,0,0,0,0,562488,0,False,results/plans/X2/no_index__equality____95000.json
+X2,no index,range (95.0–96.0 s),6.279,6.813,6.217,6.813,14.002,16.498,Gather > Seq Scan,12594,4137,0,0,0,0,549912,0,False,results/plans/X2/no_index__range__95_0_96_0_s.json
+X2,no index,ORDER BY … LIMIT 10,8.809,9.032,8.449,9.032,8.115,8.484,Limit > Gather Merge > Sort > Seq Scan,562506,4209,0,0,0,0,0,0,True,results/plans/X2/no_index__order_by___limit_10.json
+X2,B+-tree,equality (= 95000),0.007,0.015,0.007,0.015,0.226,0.263,Index Scan,19,22,0,0,0,0,0,0,False,results/plans/X2/b__tree__equality____95000.json
+X2,B+-tree,range (95.0–96.0 s),0.936,1.041,0.835,1.041,5.642,6.951,Bitmap Heap Scan > Bitmap Index Scan,12595,1555,0,1539,0,0,0,0,False,results/plans/X2/b__tree__range__95_0_96_0_s.json
+X2,B+-tree,ORDER BY … LIMIT 10,0.005,0.008,0.004,0.008,0.213,0.276,Limit > Index Scan,10,4,0,0,0,0,0,0,False,results/plans/X2/b__tree__order_by___limit_10.json
+X2,hash,equality (= 95000),0.009,0.011,0.007,0.011,0.243,0.42,Index Scan,19,20,0,0,0,0,0,0,False,results/plans/X2/hash__equality____95000.json
+X2,hash,range (95.0–96.0 s),6.253,6.579,6.243,6.579,12.654,14.552,Gather > Seq Scan,12594,4137,0,0,0,0,549912,0,False,results/plans/X2/hash__range__95_0_96_0_s.json
+X2,hash,ORDER BY … LIMIT 10,8.818,9.06,8.431,9.06,7.93,8.245,Limit > Gather Merge > Sort > Seq Scan,562506,4209,0,0,0,0,0,0,True,results/plans/X2/hash__order_by___limit_10.json
+X3,PK only (no index starting with ts),30 s,56.929,61.041,55.876,61.041,58.03,60.059,Aggregate > Index Scan,2217,34721,0,0,0,0,0,0,False,results/plans/X3/pk_only__no_index_starting_with_ts__30_s.json
+X3,PK only (no index starting with ts),10 min,60.572,62.395,60.168,62.395,61.986,64.309,Aggregate > Index Scan,44365,43401,0,0,0,0,0,0,False,results/plans/X3/pk_only__no_index_starting_with_ts__10_min.json
+X3,PK only (no index starting with ts),whole race,91.207,97.831,87.389,97.831,101.055,104.138,Aggregate > Gather > Seq Scan,476229,6464,84937,0,0,0,8389572,0,False,results/plans/X3/pk_only__no_index_starting_with_ts__whole_race.json
+X3,B+-tree (ts),30 s,0.15,0.16,0.146,0.16,0.313,0.371,Aggregate > Index Scan,2217,33,0,0,0,0,0,0,False,results/plans/X3/b__tree__ts__30_s.json
+X3,B+-tree (ts),10 min,2.785,2.948,2.764,2.948,2.617,2.905,Aggregate > Index Scan,44365,582,0,0,0,0,0,0,False,results/plans/X3/b__tree__ts__10_min.json
+X3,B+-tree (ts),whole race,13.361,13.706,13.215,13.706,12.502,12.965,Aggregate > Gather > Index Scan,476229,7444,0,0,0,0,0,0,False,results/plans/X3/b__tree__ts__whole_race.json
+X3,"BRIN (ts), 128 pages/range",30 s,0.489,0.537,0.455,0.537,0.71,0.952,Aggregate > Bitmap Heap Scan > Bitmap Index Scan,2217,132,0,0,128,10199,0,0,False,results/plans/X3/brin__ts___128_pages_range__30_s.json
+X3,"BRIN (ts), 128 pages/range",10 min,2.517,2.58,2.488,2.58,2.273,2.472,Aggregate > Bitmap Heap Scan > Bitmap Index Scan,44365,516,0,0,512,5299,0,0,False,results/plans/X3/brin__ts___128_pages_range__10_min.json
+X3,"BRIN (ts), 128 pages/range",whole race,11.616,11.762,11.329,11.762,10.022,10.338,Aggregate > Gather > Bitmap Heap Scan > Bitmap Index Scan,476229,4996,0,0,4992,7995,0,0,False,results/plans/X3/brin__ts___128_pages_range__whole_race.json
+X3,"BRIN (ts), 16 pages/range",30 s,0.411,0.427,0.397,0.427,0.635,0.922,Aggregate > Bitmap Heap Scan > Bitmap Index Scan,2217,65,0,0,32,887,0,0,False,results/plans/X3/brin__ts___16_pages_range__30_s.json
+X3,"BRIN (ts), 16 pages/range",10 min,2.566,2.798,2.542,2.798,2.345,2.524,Aggregate > Bitmap Heap Scan > Bitmap Index Scan,44365,513,0,0,480,2195,0,0,False,results/plans/X3/brin__ts___16_pages_range__10_min.json
+X3,"BRIN (ts), 16 pages/range",whole race,11.871,16.96,11.279,16.96,10.157,10.581,Aggregate > Gather > Bitmap Heap Scan > Bitmap Index Scan,476229,4961,0,0,4928,1785,0,0,False,results/plans/X3/brin__ts___16_pages_range__whole_race.json
+X4,no ts index,30 s,95.197,101.253,92.03,101.253,99.943,106.732,Aggregate > Gather > Seq Scan,2217,3552,87904,0,0,0,8863587,0,False,results/plans/X4/no_ts_index__30_s.json
+X4,no ts index,10 min,89.3,92.058,86.712,92.058,99.84,106.631,Aggregate > Gather > Seq Scan,44364,5088,86368,0,0,0,8821437,0,False,results/plans/X4/no_ts_index__10_min.json
+X4,no ts index,whole race,100.169,103.277,95.03,103.277,102.043,110.076,Aggregate > Gather > Seq Scan,476229,6624,84832,0,0,0,8389572,0,False,results/plans/X4/no_ts_index__whole_race.json
+X4,B+-tree (ts),30 s,0.391,0.718,0.372,0.718,0.577,0.669,Aggregate > Index Scan,2217,2226,0,0,0,0,0,0,False,results/plans/X4/b__tree__ts__30_s.json
+X4,B+-tree (ts),10 min,20.245,20.762,19.857,20.762,20.207,23.124,Aggregate > Bitmap Heap Scan > Bitmap Index Scan,44365,35371,0,35247,0,0,0,0,False,results/plans/X4/b__tree__ts__10_min.json
+X4,B+-tree (ts),whole race,86.016,96.848,74.144,96.848,83.227,101.3,Aggregate > Gather > Bitmap Heap Scan > Bitmap Index Scan,476229,92266,0,90983,0,0,0,0,False,results/plans/X4/b__tree__ts__whole_race.json
+X4,"BRIN (ts), 128 pages/range",30 s,83.93,87.136,80.077,87.136,92.231,97.244,Aggregate > Gather > Seq Scan,2217,91456,0,0,0,0,8863587,0,False,results/plans/X4/brin__ts___128_pages_range__30_s.json
+X4,"BRIN (ts), 128 pages/range",10 min,86.626,90.183,83.014,90.183,96.85,103.142,Aggregate > Gather > Seq Scan,44364,91456,0,0,0,0,8821437,0,False,results/plans/X4/brin__ts___128_pages_range__10_min.json
+X4,"BRIN (ts), 128 pages/range",whole race,91.975,94.508,87.033,94.508,96.051,105.117,Aggregate > Gather > Seq Scan,476229,91456,0,0,0,0,8389572,0,False,results/plans/X4/brin__ts___128_pages_range__whole_race.json
+X4,"BRIN (ts), forced",30 s,134.387,138.338,130.13,138.338,134.081,137.959,Aggregate > Gather > Bitmap Heap Scan > Bitmap Index Scan,2217,91460,0,0,91456,8863587,0,0,False,results/plans/X4/brin__ts___forced__30_s.json
+X4,"BRIN (ts), forced",10 min,132.995,137.457,128.879,137.457,135.281,140.459,Aggregate > Gather > Bitmap Heap Scan > Bitmap Index Scan,44364,91460,0,0,91456,8821437,0,0,False,results/plans/X4/brin__ts___forced__10_min.json
+X4,"BRIN (ts), forced",whole race,138.113,141.586,134.467,141.586,136.162,139.0,Aggregate > Gather > Bitmap Heap Scan > Bitmap Index Scan,476229,91460,0,0,91456,8389572,0,0,False,results/plans/X4/brin__ts___forced__whole_race.json
+X5,forced: seq scan + Sort,"lap delta + 5-lap rolling avg, career",12.277,12.416,12.052,12.416,19.35,27.268,WindowAgg > Gather Merge > Sort > Seq Scan,18951,4209,0,0,0,0,543555,0,True,results/plans/X5/forced__seq_scan___sort__lap_delta___5_lap_rolling_avg__career.json
+X5,PK only,"lap delta + 5-lap rolling avg, career",9.901,10.046,9.726,10.046,21.61,26.133,WindowAgg > Index Scan,18951,2628,0,0,0,0,0,0,False,results/plans/X5/pk_only__lap_delta___5_lap_rolling_avg__career.json
+X5,"+ B+-tree (driverid, raceid, lap)","lap delta + 5-lap rolling avg, career",7.492,8.07,7.437,8.07,14.97,23.468,WindowAgg > Index Scan,18951,545,0,0,0,0,0,0,False,results/plans/X5/b__tree__driverid__raceid__lap__lap_delta___5_lap_rolling_avg__career.json
+X5,"+ B+-tree (driverid, raceid, lap, milliseconds)","lap delta + 5-lap rolling avg, career",7.424,10.19,7.019,10.19,13.665,20.532,WindowAgg > Index Only Scan,18951,76,0,0,0,0,0,0,False,results/plans/X5/b__tree__driverid__raceid__lap__milliseconds__lap_delta___5_lap_rolling_avg__career.json

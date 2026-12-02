@@ -17,8 +17,9 @@ It then runs controlled experiments to show how index structure, physical data o
 
 ## Software requirements
 
-- Docker with Docker Compose (runs PostgreSQL 16.16; no local PostgreSQL install is needed)
-- [uv](https://docs.astral.sh/uv/) for Python 3.13 and its dependencies (pinned in `uv.lock`)
+- Docker
+- [uv](https://docs.astral.sh/uv/)
+- [Bun](https://bun.sh/) 1.4 or newer (web app only)
 
 
 ## Database setup
@@ -30,24 +31,53 @@ make load
 make telemetry 
 ```
 
-`make load` wipes the telemetry, so run `make telemetry` after every `make load`. Benchmarks need a fresh `make load telemetry`, because the experiments depend on the table's physical time order.
+`make load` wipes the telemetry, so run `make telemetry` after every `make load`. 
+Benchmarks need a fresh `make load telemetry`, because the experiments depend on the table's physical time order.
 
 
-## How to execute the project
+## Data preparation and statistical analysis
 
-| Step | Command | Status |
-|---|---|---|
-| Load relational data | `make load` | done |
-| Generate 2023 telemetry (~85 s) | `make telemetry` | done |
-| Run experiments | `make bench` → `results/*.csv` | planned |
-| Generate charts and tables | `make charts` → `results/charts/*.png` | planned |
-| Demo app | `make app` | planned |
+```bash
+make analysis    # checks the data, runs the tests, draws their charts
+```
+
+The tests use the timings saved in `results/raw/runs.csv`, so this works without running `make bench` first.
+
+| Part | Where |
+|---|---|
+| Data preparation | [docs/data-preparation.md](docs/data-preparation.md), `analysis/quality.py`, `v_clean_results` and `v_clean_pitstops` in `sql/20_views.sql` |
+| Statistical analysis | [docs/statistical-analysis.md](docs/statistical-analysis.md), `analysis/tests.py` |
+| Static charts | `results/charts/` |
+| Interactive dashboard | the web app, below |
+| Bias, ethics and limitations | [docs/ethics.md](docs/ethics.md) |
+
+## Web app
+
+```bash
+make demo    # starts the database, frontend and backend, then opens http://localhost:8000
+```
+
+Ctrl+C stops the app, and `make down` stops the database. `make app` does the same without opening the browser.
+
+If the database was loaded before the app existed, run `make sql` once first: it creates `f1_app`, the read-only user the app logs in as.
+
+| Page | What it shows |
+|---|---|
+| Overview | The data and the main result of each experiment |
+| Races | Lap times, stints, gaps and speed for two drivers, with the SQL and plan behind each card |
+| Query lab | Six kinds of query, run live under different indexes. Each index is built in a transaction that is rolled back |
+| Experiments | The recorded results of X1–X5, with their saved plans |
+| Analysis | Three statistical tests, the data checks, and the limits of both |
+| Concurrency | Two non-superusers at once: parallel queries, MVCC, lost update and deadlock |
+| Schema | ER diagram, keys, constraints and indexes, read from the PostgreSQL catalogs |
+
+The backend is FastAPI (`app/`). The frontend (`app/frontend/`) is React with TanStack Router, Query and Table.
+To work on the frontend, keep `make app` running and start `bun --bun run dev` in `app/frontend`.
 
 ## Data sources
 
 - **Ergast F1 database**, through the end of the 2023 season: PostgreSQL dump from [svenvc/f1-mrd-database-psql](https://github.com/svenvc/f1-mrd-database-psql), pinned to a commit.
-- **Car telemetry (generated from Ergast):** real F1 telemetry is no longer publicly downloadable. F1's live-timing service now requires an F1 TV subscription, and libraries such as FastF1 must sign in to use it. So that anyone can reproduce the results, the stored procedure `sp_generate_telemetry` builds telemetry from the real 2023 lap times. Every lap each driver completed becomes samples every 270 ms (about 3.7 Hz, the rate of real F1 car data), starting at that lap's real start time. Speed follows a per-circuit corner profile, scaled by lap pace, so safety-car and red-flag laps are slow. Gear, RPM, throttle, brake and DRS are derived from speed. Output is deterministic, so every machine gets identical data. Each driver's last sample lands within a second of their official race time.
-
+- **Car telemetry (generated from Ergast):** real F1 telemetry is no longer publicly downloadable. F1's live timing service now requires an F1 TV subscription, and libraries such as FastF1 must sign in to use it. 
 
 ## Team member responsibilities
 Solo project: Radman Shahbazkhan. See [CONTRIBUTIONS.md](CONTRIBUTIONS.md).

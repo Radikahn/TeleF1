@@ -1,0 +1,6 @@
+| Index configuration                             | Query                                 |   Median (ms) |   p95 (ms) |   Pages | Plan                                       |   Heap fetches | Sort?   |
+|:------------------------------------------------|:--------------------------------------|--------------:|-----------:|--------:|:-------------------------------------------|---------------:|:--------|
+| forced: seq scan + Sort                         | lap delta + 5-lap rolling avg, career |        12.3   |      12.4  |   4,209 | WindowAgg → Gather Merge → Sort → Seq Scan |              0 | yes     |
+| PK only                                         | lap delta + 5-lap rolling avg, career |         9.901 |      10    |   2,628 | WindowAgg → Index Scan                     |              0 | no      |
+| + B+-tree (driverid, raceid, lap)               | lap delta + 5-lap rolling avg, career |         7.492 |       8.07 |     545 | WindowAgg → Index Scan                     |              0 | no      |
+| + B+-tree (driverid, raceid, lap, milliseconds) | lap delta + 5-lap rolling avg, career |         7.424 |      10.2  |      76 | WindowAgg → Index Only Scan                |              0 | no      |
