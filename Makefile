@@ -5,7 +5,7 @@ DBUSER ?= f1
 
 # Targets are commands, not files. Without this, `make app` or `make bench` would do nothing
 # once app/ and bench/ directories exist ("is up to date").
-.PHONY: help up down reset psql download load sql telemetry bench charts analysis concurrency app demo
+.PHONY: help up down reset psql download load sql telemetry bench charts analysis concurrency app demo example
 
 
 help:  ## list targets
@@ -49,6 +49,11 @@ analysis: up  ## check data quality, run the statistical tests and draw their ch
 
 concurrency: up  ## two non-superusers at once: parallel queries, MVCC, lost update, deadlock
 	uv run python -m demo.concurrency $(ARGS)
+
+example: up  ## run one SQL example from demo/sql, e.g. make example N=2 (no N lists them)
+	@f=$$(ls demo/sql/$(N)_*.sql 2>/dev/null); \
+	if [ -z "$$f" ]; then echo "Usage: make example N=<number>"; ls demo/sql; exit 0; fi; \
+	docker compose exec -T db sh -c 'psql -U f1 -d f1 -X -a -v ON_ERROR_STOP=1 -f - 2>&1' < $$f   # one stream keeps errors in order
 
 # reinstall only when the lock file changes
 app/frontend/node_modules: app/frontend/bun.lock

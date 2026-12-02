@@ -74,6 +74,26 @@ If the database was loaded before the app existed, run `make sql` once first: it
 The backend is FastAPI (`app/`). The frontend (`app/frontend/`) is React with TanStack Router, Query and Table.
 To work on the frontend, keep `make app` running and start `bun --bun run dev` in `app/frontend`.
 
+## Terminal demo
+
+The same material without the web app. Start the database with `make up` first.
+
+```bash
+make example N=2               # run one SQL example, printing each statement and its plan
+make concurrency ARGS=--pause  # two users at once, waiting for Enter before each scene
+make psql                      # type your own SQL
+```
+
+| N | File in `demo/sql/` | What it shows |
+|---|---|---|
+| 1 | `1_views.sql` | Views and functions |
+| 2 | `2_btree.sql` | Lap times before and after a B+ tree (X1) |
+| 3 | `3_brin.sql` | Telemetry time range before and after a sparse index (X3) |
+| 4 | `4_hash.sql` | A hash index on equality and on a range (X2) |
+| 5 | `5_permissions.sql` | A non-superuser is refused a `DELETE` |
+
+Examples 2–4 create their index in a transaction and roll it back, so they can be repeated.
+
 ## Data sources
 
 - **Ergast F1 database**, through the end of the 2023 season: PostgreSQL dump from [svenvc/f1-mrd-database-psql](https://github.com/svenvc/f1-mrd-database-psql), pinned to a commit.
