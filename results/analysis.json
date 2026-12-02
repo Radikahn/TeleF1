@@ -1,0 +1,395 @@
+{
+  "quality": [
+    {
+      "name": "Lap times whose text and milliseconds disagree",
+      "found": 0,
+      "expected": 0,
+      "meaning": "The table stores every lap time twice.",
+      "handling": "None needed. Only milliseconds is used."
+    },
+    {
+      "name": "Pit stops whose text and milliseconds disagree",
+      "found": 0,
+      "expected": 0,
+      "meaning": "The table stores every duration twice.",
+      "handling": "None needed. Only milliseconds is used."
+    },
+    {
+      "name": "Finishing positions missing from one copy",
+      "found": 2,
+      "expected": 2,
+      "meaning": "Button and Sato, 2005 Australian Grand Prix. positiontext has a place and position is empty.",
+      "handling": "Repaired in v_clean_results."
+    },
+    {
+      "name": "Grid position recorded as 0",
+      "found": 1627,
+      "expected": 1627,
+      "meaning": "Zero means a pit-lane start or no start. Read as a number, it would rank ahead of pole.",
+      "handling": "NULL in v_clean_results."
+    },
+    {
+      "name": "Pit stops of 5 minutes or more",
+      "found": 428,
+      "expected": 428,
+      "meaning": "Cars waiting in the pit lane during a red flag. The longest is 51 minutes.",
+      "handling": "Left out of v_clean_pitstops."
+    },
+    {
+      "name": "Laps of 10 minutes or more",
+      "found": 576,
+      "expected": 576,
+      "meaning": "Laps interrupted by a red flag.",
+      "handling": "Kept. Pace uses medians."
+    },
+    {
+      "name": "Race times that differ from the sum of the laps by over 1 s",
+      "found": 162,
+      "expected": 162,
+      "meaning": "101 of them differ by a multiple of 5 seconds, which fits time penalties. Most of the rest are in races that were stopped. fn_gap_to_leader leaves penalties out.",
+      "handling": "Kept."
+    },
+    {
+      "name": "Drivers whose lap rows don't match their lap count",
+      "found": 89,
+      "expected": 89,
+      "meaning": "Out of 10,576 driver and race pairs with lap times.",
+      "handling": "Kept. No laps are invented."
+    },
+    {
+      "name": "Drivers with two results in one race",
+      "found": 85,
+      "expected": 85,
+      "meaning": "Early races let drivers share cars, so (raceid, driverid) is not a key of results.",
+      "handling": "Kept. resultid is the key."
+    },
+    {
+      "name": "Drivers without a three-letter code",
+      "found": 757,
+      "expected": 757,
+      "meaning": "Most drivers raced before codes existed.",
+      "handling": "Not used as a key."
+    },
+    {
+      "name": "2023 laps without telemetry samples",
+      "found": 0,
+      "expected": 0,
+      "meaning": "Samples are generated from each lap, so every lap should have some.",
+      "handling": "None needed."
+    }
+  ],
+  "grid": {
+    "races": 204,
+    "median_rho": 0.7903412377096588,
+    "ci": [
+      0.7599587203302374,
+      0.8177521008403361
+    ],
+    "p": 3.219765159866698e-35,
+    "positive": 203,
+    "median_rho_all_starters": 0.6369508329647648,
+    "bins": [
+      {
+        "from": -0.4,
+        "to": -0.2,
+        "races": 0
+      },
+      {
+        "from": -0.2,
+        "to": -0.0,
+        "races": 1
+      },
+      {
+        "from": -0.0,
+        "to": 0.2,
+        "races": 0
+      },
+      {
+        "from": 0.2,
+        "to": 0.4,
+        "races": 5
+      },
+      {
+        "from": 0.4,
+        "to": 0.6,
+        "races": 26
+      },
+      {
+        "from": 0.6,
+        "to": 0.8,
+        "races": 76
+      },
+      {
+        "from": 0.8,
+        "to": 1.0,
+        "races": 96
+      }
+    ],
+    "bins_all_starters": [
+      {
+        "from": -0.4,
+        "to": -0.2,
+        "races": 0
+      },
+      {
+        "from": -0.2,
+        "to": -0.0,
+        "races": 3
+      },
+      {
+        "from": -0.0,
+        "to": 0.2,
+        "races": 5
+      },
+      {
+        "from": 0.2,
+        "to": 0.4,
+        "races": 26
+      },
+      {
+        "from": 0.4,
+        "to": 0.6,
+        "races": 52
+      },
+      {
+        "from": 0.6,
+        "to": 0.8,
+        "races": 83
+      },
+      {
+        "from": 0.8,
+        "to": 1.0,
+        "races": 35
+      }
+    ]
+  },
+  "pits": {
+    "races": 20,
+    "races_left_out": 2,
+    "teams": 10,
+    "stops": 813,
+    "chi2": 42.41454545454553,
+    "df": 9,
+    "p": 2.7599389976863634e-06,
+    "kendall_w": 0.23563636363636406,
+    "by_team": [
+      {
+        "team": "Red Bull",
+        "median": -0.5508750000000013,
+        "lo": -0.5905000000000022,
+        "hi": -0.4503749999999975
+      },
+      {
+        "team": "Ferrari",
+        "median": -0.3206249999999997,
+        "lo": -0.7684999999999995,
+        "hi": -0.03062500000000057
+      },
+      {
+        "team": "AlphaTauri",
+        "median": -0.2833749999999995,
+        "lo": -0.4798750000000034,
+        "hi": 0.11524999999999785
+      },
+      {
+        "team": "McLaren",
+        "median": -0.10787499999999994,
+        "lo": -0.3390000000000004,
+        "hi": 0.12700000000000067
+      },
+      {
+        "team": "Mercedes",
+        "median": -0.05512500000000031,
+        "lo": -0.33262500000000195,
+        "hi": 0.07324999999999804
+      },
+      {
+        "team": "Alpine F1 Team",
+        "median": -0.04124999999999979,
+        "lo": -0.23099999999999987,
+        "hi": 0.15374999999999872
+      },
+      {
+        "team": "Aston Martin",
+        "median": 0.0003750000000000142,
+        "lo": -0.08825000000000038,
+        "hi": 0.2653750000000006
+      },
+      {
+        "team": "Williams",
+        "median": 0.27387499999999854,
+        "lo": 0.04925000000000068,
+        "hi": 0.68675
+      },
+      {
+        "team": "Alfa Romeo",
+        "median": 0.2927500000000016,
+        "lo": 0.060874999999999346,
+        "hi": 0.46687499999999993
+      },
+      {
+        "team": "Haas F1 Team",
+        "median": 0.43574999999999875,
+        "lo": 0.1490000000000009,
+        "hi": 0.7096250000000008
+      }
+    ]
+  },
+  "times": [
+    {
+      "label": "Hash or B+-tree, exact lap time",
+      "experiment": "X2",
+      "a": "B+-tree",
+      "b": "hash",
+      "runs": 7,
+      "a_ms": 0.007,
+      "b_ms": 0.009,
+      "ratio": 1.2857142857142856,
+      "p": 0.48426573426573427,
+      "a_runs": [
+        0.009,
+        0.007,
+        0.007,
+        0.009,
+        0.007,
+        0.007,
+        0.015
+      ],
+      "b_runs": [
+        0.011,
+        0.008,
+        0.008,
+        0.007,
+        0.009,
+        0.009,
+        0.009
+      ],
+      "p_holm": 0.5186480186480187,
+      "differs": false
+    },
+    {
+      "label": "One or two columns, driver's career",
+      "experiment": "X1",
+      "a": "+ B+-tree (driverid)",
+      "b": "+ B+-tree (driverid, raceid)",
+      "runs": 7,
+      "a_ms": 1.003,
+      "b_ms": 0.951,
+      "ratio": 0.9481555333998006,
+      "p": 0.1351981351981352,
+      "a_runs": [
+        1.106,
+        1.095,
+        1.003,
+        0.979,
+        1.043,
+        0.981,
+        0.975
+      ],
+      "b_runs": [
+        0.951,
+        1.078,
+        0.975,
+        0.917,
+        0.951,
+        0.93,
+        3.693
+      ],
+      "p_holm": 0.4055944055944056,
+      "differs": false
+    },
+    {
+      "label": "B+-tree or BRIN, 30 seconds",
+      "experiment": "X3",
+      "a": "B+-tree (ts)",
+      "b": "BRIN (ts), 128 pages/range",
+      "runs": 7,
+      "a_ms": 0.15,
+      "b_ms": 0.489,
+      "ratio": 3.2600000000000002,
+      "p": 0.0005827505827505828,
+      "a_runs": [
+        0.146,
+        0.16,
+        0.153,
+        0.16,
+        0.148,
+        0.15,
+        0.149
+      ],
+      "b_runs": [
+        0.537,
+        0.526,
+        0.455,
+        0.488,
+        0.475,
+        0.489,
+        0.496
+      ],
+      "p_holm": 0.002913752913752914,
+      "differs": true
+    },
+    {
+      "label": "B+-tree or BRIN, whole race",
+      "experiment": "X3",
+      "a": "B+-tree (ts)",
+      "b": "BRIN (ts), 128 pages/range",
+      "runs": 7,
+      "a_ms": 13.361,
+      "b_ms": 11.616,
+      "ratio": 0.8693960032931666,
+      "p": 0.0005827505827505828,
+      "a_runs": [
+        13.555,
+        13.215,
+        13.502,
+        13.361,
+        13.243,
+        13.706,
+        13.278
+      ],
+      "b_runs": [
+        11.762,
+        11.376,
+        11.616,
+        11.685,
+        11.624,
+        11.329,
+        11.44
+      ],
+      "p_holm": 0.002913752913752914,
+      "differs": true
+    },
+    {
+      "label": "Three or four columns, window query",
+      "experiment": "X5",
+      "a": "+ B+-tree (driverid, raceid, lap)",
+      "b": "+ B+-tree (driverid, raceid, lap, milliseconds)",
+      "runs": 7,
+      "a_ms": 7.492,
+      "b_ms": 7.424,
+      "ratio": 0.9909236518953551,
+      "p": 0.25932400932400934,
+      "a_runs": [
+        7.492,
+        8.07,
+        7.438,
+        7.669,
+        7.437,
+        8.055,
+        7.463
+      ],
+      "b_runs": [
+        7.019,
+        7.61,
+        7.046,
+        7.529,
+        10.19,
+        7.424,
+        7.077
+      ],
+      "p_holm": 0.5186480186480187,
+      "differs": false
+    }
+  ]
+}

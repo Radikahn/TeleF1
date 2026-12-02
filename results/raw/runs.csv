@@ -1,0 +1,645 @@
+experiment,config,query,kind,run,ms
+X1,"PK only (raceid, driverid, lap)",driver's career (driverid = 1),server_exec,1,6.012
+X1,"PK only (raceid, driverid, lap)",driver's career (driverid = 1),server_exec,2,6.163
+X1,"PK only (raceid, driverid, lap)",driver's career (driverid = 1),server_exec,3,5.869
+X1,"PK only (raceid, driverid, lap)",driver's career (driverid = 1),server_exec,4,5.713
+X1,"PK only (raceid, driverid, lap)",driver's career (driverid = 1),server_exec,5,5.601
+X1,"PK only (raceid, driverid, lap)",driver's career (driverid = 1),server_exec,6,5.604
+X1,"PK only (raceid, driverid, lap)",driver's career (driverid = 1),server_exec,7,5.713
+X1,"PK only (raceid, driverid, lap)",driver's career (driverid = 1),client_wall,1,8.576
+X1,"PK only (raceid, driverid, lap)",driver's career (driverid = 1),client_wall,2,7.987
+X1,"PK only (raceid, driverid, lap)",driver's career (driverid = 1),client_wall,3,7.704
+X1,"PK only (raceid, driverid, lap)",driver's career (driverid = 1),client_wall,4,8.396
+X1,"PK only (raceid, driverid, lap)",driver's career (driverid = 1),client_wall,5,7.929
+X1,"PK only (raceid, driverid, lap)",driver's career (driverid = 1),client_wall,6,7.964
+X1,"PK only (raceid, driverid, lap)",driver's career (driverid = 1),client_wall,7,8.975
+X1,"PK only (raceid, driverid, lap)",driver in one race,server_exec,1,0.013
+X1,"PK only (raceid, driverid, lap)",driver in one race,server_exec,2,0.008
+X1,"PK only (raceid, driverid, lap)",driver in one race,server_exec,3,0.007
+X1,"PK only (raceid, driverid, lap)",driver in one race,server_exec,4,0.007
+X1,"PK only (raceid, driverid, lap)",driver in one race,server_exec,5,0.007
+X1,"PK only (raceid, driverid, lap)",driver in one race,server_exec,6,0.01
+X1,"PK only (raceid, driverid, lap)",driver in one race,server_exec,7,0.008
+X1,"PK only (raceid, driverid, lap)",driver in one race,client_wall,1,0.228
+X1,"PK only (raceid, driverid, lap)",driver in one race,client_wall,2,0.235
+X1,"PK only (raceid, driverid, lap)",driver in one race,client_wall,3,0.217
+X1,"PK only (raceid, driverid, lap)",driver in one race,client_wall,4,0.214
+X1,"PK only (raceid, driverid, lap)",driver in one race,client_wall,5,0.22
+X1,"PK only (raceid, driverid, lap)",driver in one race,client_wall,6,0.382
+X1,"PK only (raceid, driverid, lap)",driver in one race,client_wall,7,0.195
+X1,"PK only (raceid, driverid, lap)",one race (raceid = 1100),server_exec,1,0.178
+X1,"PK only (raceid, driverid, lap)",one race (raceid = 1100),server_exec,2,0.065
+X1,"PK only (raceid, driverid, lap)",one race (raceid = 1100),server_exec,3,0.074
+X1,"PK only (raceid, driverid, lap)",one race (raceid = 1100),server_exec,4,0.083
+X1,"PK only (raceid, driverid, lap)",one race (raceid = 1100),server_exec,5,0.064
+X1,"PK only (raceid, driverid, lap)",one race (raceid = 1100),server_exec,6,0.055
+X1,"PK only (raceid, driverid, lap)",one race (raceid = 1100),server_exec,7,0.064
+X1,"PK only (raceid, driverid, lap)",one race (raceid = 1100),client_wall,1,0.575
+X1,"PK only (raceid, driverid, lap)",one race (raceid = 1100),client_wall,2,0.533
+X1,"PK only (raceid, driverid, lap)",one race (raceid = 1100),client_wall,3,0.511
+X1,"PK only (raceid, driverid, lap)",one race (raceid = 1100),client_wall,4,0.501
+X1,"PK only (raceid, driverid, lap)",one race (raceid = 1100),client_wall,5,0.496
+X1,"PK only (raceid, driverid, lap)",one race (raceid = 1100),client_wall,6,0.672
+X1,"PK only (raceid, driverid, lap)",one race (raceid = 1100),client_wall,7,0.487
+X1,+ B+-tree (driverid),driver's career (driverid = 1),server_exec,1,1.106
+X1,+ B+-tree (driverid),driver's career (driverid = 1),server_exec,2,1.095
+X1,+ B+-tree (driverid),driver's career (driverid = 1),server_exec,3,1.003
+X1,+ B+-tree (driverid),driver's career (driverid = 1),server_exec,4,0.979
+X1,+ B+-tree (driverid),driver's career (driverid = 1),server_exec,5,1.043
+X1,+ B+-tree (driverid),driver's career (driverid = 1),server_exec,6,0.981
+X1,+ B+-tree (driverid),driver's career (driverid = 1),server_exec,7,0.975
+X1,+ B+-tree (driverid),driver's career (driverid = 1),client_wall,1,6.348
+X1,+ B+-tree (driverid),driver's career (driverid = 1),client_wall,2,5.9
+X1,+ B+-tree (driverid),driver's career (driverid = 1),client_wall,3,8.209
+X1,+ B+-tree (driverid),driver's career (driverid = 1),client_wall,4,6.809
+X1,+ B+-tree (driverid),driver's career (driverid = 1),client_wall,5,7.364
+X1,+ B+-tree (driverid),driver's career (driverid = 1),client_wall,6,5.878
+X1,+ B+-tree (driverid),driver's career (driverid = 1),client_wall,7,5.98
+X1,+ B+-tree (driverid),driver in one race,server_exec,1,0.009
+X1,+ B+-tree (driverid),driver in one race,server_exec,2,0.007
+X1,+ B+-tree (driverid),driver in one race,server_exec,3,0.012
+X1,+ B+-tree (driverid),driver in one race,server_exec,4,0.007
+X1,+ B+-tree (driverid),driver in one race,server_exec,5,0.012
+X1,+ B+-tree (driverid),driver in one race,server_exec,6,0.007
+X1,+ B+-tree (driverid),driver in one race,server_exec,7,0.008
+X1,+ B+-tree (driverid),driver in one race,client_wall,1,0.243
+X1,+ B+-tree (driverid),driver in one race,client_wall,2,0.229
+X1,+ B+-tree (driverid),driver in one race,client_wall,3,0.236
+X1,+ B+-tree (driverid),driver in one race,client_wall,4,0.236
+X1,+ B+-tree (driverid),driver in one race,client_wall,5,0.219
+X1,+ B+-tree (driverid),driver in one race,client_wall,6,0.213
+X1,+ B+-tree (driverid),driver in one race,client_wall,7,0.343
+X1,+ B+-tree (driverid),one race (raceid = 1100),server_exec,1,0.058
+X1,+ B+-tree (driverid),one race (raceid = 1100),server_exec,2,0.06
+X1,+ B+-tree (driverid),one race (raceid = 1100),server_exec,3,0.063
+X1,+ B+-tree (driverid),one race (raceid = 1100),server_exec,4,0.061
+X1,+ B+-tree (driverid),one race (raceid = 1100),server_exec,5,0.062
+X1,+ B+-tree (driverid),one race (raceid = 1100),server_exec,6,0.059
+X1,+ B+-tree (driverid),one race (raceid = 1100),server_exec,7,0.058
+X1,+ B+-tree (driverid),one race (raceid = 1100),client_wall,1,0.544
+X1,+ B+-tree (driverid),one race (raceid = 1100),client_wall,2,0.531
+X1,+ B+-tree (driverid),one race (raceid = 1100),client_wall,3,0.494
+X1,+ B+-tree (driverid),one race (raceid = 1100),client_wall,4,0.503
+X1,+ B+-tree (driverid),one race (raceid = 1100),client_wall,5,0.462
+X1,+ B+-tree (driverid),one race (raceid = 1100),client_wall,6,0.465
+X1,+ B+-tree (driverid),one race (raceid = 1100),client_wall,7,0.495
+X1,"+ B+-tree (driverid, raceid)",driver's career (driverid = 1),server_exec,1,0.951
+X1,"+ B+-tree (driverid, raceid)",driver's career (driverid = 1),server_exec,2,1.078
+X1,"+ B+-tree (driverid, raceid)",driver's career (driverid = 1),server_exec,3,0.975
+X1,"+ B+-tree (driverid, raceid)",driver's career (driverid = 1),server_exec,4,0.917
+X1,"+ B+-tree (driverid, raceid)",driver's career (driverid = 1),server_exec,5,0.951
+X1,"+ B+-tree (driverid, raceid)",driver's career (driverid = 1),server_exec,6,0.93
+X1,"+ B+-tree (driverid, raceid)",driver's career (driverid = 1),server_exec,7,3.693
+X1,"+ B+-tree (driverid, raceid)",driver's career (driverid = 1),client_wall,1,7.586
+X1,"+ B+-tree (driverid, raceid)",driver's career (driverid = 1),client_wall,2,6.148
+X1,"+ B+-tree (driverid, raceid)",driver's career (driverid = 1),client_wall,3,7.92
+X1,"+ B+-tree (driverid, raceid)",driver's career (driverid = 1),client_wall,4,6.472
+X1,"+ B+-tree (driverid, raceid)",driver's career (driverid = 1),client_wall,5,7.145
+X1,"+ B+-tree (driverid, raceid)",driver's career (driverid = 1),client_wall,6,6.454
+X1,"+ B+-tree (driverid, raceid)",driver's career (driverid = 1),client_wall,7,6.762
+X1,"+ B+-tree (driverid, raceid)",driver in one race,server_exec,1,0.008
+X1,"+ B+-tree (driverid, raceid)",driver in one race,server_exec,2,0.007
+X1,"+ B+-tree (driverid, raceid)",driver in one race,server_exec,3,0.009
+X1,"+ B+-tree (driverid, raceid)",driver in one race,server_exec,4,0.007
+X1,"+ B+-tree (driverid, raceid)",driver in one race,server_exec,5,0.009
+X1,"+ B+-tree (driverid, raceid)",driver in one race,server_exec,6,0.007
+X1,"+ B+-tree (driverid, raceid)",driver in one race,server_exec,7,0.007
+X1,"+ B+-tree (driverid, raceid)",driver in one race,client_wall,1,0.246
+X1,"+ B+-tree (driverid, raceid)",driver in one race,client_wall,2,0.233
+X1,"+ B+-tree (driverid, raceid)",driver in one race,client_wall,3,0.224
+X1,"+ B+-tree (driverid, raceid)",driver in one race,client_wall,4,0.221
+X1,"+ B+-tree (driverid, raceid)",driver in one race,client_wall,5,0.242
+X1,"+ B+-tree (driverid, raceid)",driver in one race,client_wall,6,0.4
+X1,"+ B+-tree (driverid, raceid)",driver in one race,client_wall,7,0.219
+X1,"+ B+-tree (driverid, raceid)",one race (raceid = 1100),server_exec,1,0.055
+X1,"+ B+-tree (driverid, raceid)",one race (raceid = 1100),server_exec,2,0.061
+X1,"+ B+-tree (driverid, raceid)",one race (raceid = 1100),server_exec,3,0.054
+X1,"+ B+-tree (driverid, raceid)",one race (raceid = 1100),server_exec,4,0.054
+X1,"+ B+-tree (driverid, raceid)",one race (raceid = 1100),server_exec,5,0.055
+X1,"+ B+-tree (driverid, raceid)",one race (raceid = 1100),server_exec,6,0.055
+X1,"+ B+-tree (driverid, raceid)",one race (raceid = 1100),server_exec,7,0.054
+X1,"+ B+-tree (driverid, raceid)",one race (raceid = 1100),client_wall,1,0.482
+X1,"+ B+-tree (driverid, raceid)",one race (raceid = 1100),client_wall,2,0.491
+X1,"+ B+-tree (driverid, raceid)",one race (raceid = 1100),client_wall,3,0.466
+X1,"+ B+-tree (driverid, raceid)",one race (raceid = 1100),client_wall,4,0.464
+X1,"+ B+-tree (driverid, raceid)",one race (raceid = 1100),client_wall,5,0.503
+X1,"+ B+-tree (driverid, raceid)",one race (raceid = 1100),client_wall,6,0.613
+X1,"+ B+-tree (driverid, raceid)",one race (raceid = 1100),client_wall,7,0.47
+X2,no index,equality (= 95000),server_exec,1,5.928
+X2,no index,equality (= 95000),server_exec,2,5.839
+X2,no index,equality (= 95000),server_exec,3,6.416
+X2,no index,equality (= 95000),server_exec,4,6.489
+X2,no index,equality (= 95000),server_exec,5,5.968
+X2,no index,equality (= 95000),server_exec,6,5.792
+X2,no index,equality (= 95000),server_exec,7,5.835
+X2,no index,equality (= 95000),client_wall,1,6.281
+X2,no index,equality (= 95000),client_wall,2,6.253
+X2,no index,equality (= 95000),client_wall,3,6.145
+X2,no index,equality (= 95000),client_wall,4,6.028
+X2,no index,equality (= 95000),client_wall,5,6.026
+X2,no index,equality (= 95000),client_wall,6,6.566
+X2,no index,equality (= 95000),client_wall,7,6.323
+X2,no index,range (95.0–96.0 s),server_exec,1,6.8
+X2,no index,range (95.0–96.0 s),server_exec,2,6.813
+X2,no index,range (95.0–96.0 s),server_exec,3,6.279
+X2,no index,range (95.0–96.0 s),server_exec,4,6.246
+X2,no index,range (95.0–96.0 s),server_exec,5,6.285
+X2,no index,range (95.0–96.0 s),server_exec,6,6.217
+X2,no index,range (95.0–96.0 s),server_exec,7,6.228
+X2,no index,range (95.0–96.0 s),client_wall,1,16.498
+X2,no index,range (95.0–96.0 s),client_wall,2,12.156
+X2,no index,range (95.0–96.0 s),client_wall,3,14.494
+X2,no index,range (95.0–96.0 s),client_wall,4,12.444
+X2,no index,range (95.0–96.0 s),client_wall,5,14.675
+X2,no index,range (95.0–96.0 s),client_wall,6,13.524
+X2,no index,range (95.0–96.0 s),client_wall,7,14.002
+X2,no index,ORDER BY … LIMIT 10,server_exec,1,8.809
+X2,no index,ORDER BY … LIMIT 10,server_exec,2,9.025
+X2,no index,ORDER BY … LIMIT 10,server_exec,3,8.542
+X2,no index,ORDER BY … LIMIT 10,server_exec,4,8.449
+X2,no index,ORDER BY … LIMIT 10,server_exec,5,9.032
+X2,no index,ORDER BY … LIMIT 10,server_exec,6,8.507
+X2,no index,ORDER BY … LIMIT 10,server_exec,7,8.911
+X2,no index,ORDER BY … LIMIT 10,client_wall,1,8.22
+X2,no index,ORDER BY … LIMIT 10,client_wall,2,7.749
+X2,no index,ORDER BY … LIMIT 10,client_wall,3,7.967
+X2,no index,ORDER BY … LIMIT 10,client_wall,4,7.803
+X2,no index,ORDER BY … LIMIT 10,client_wall,5,8.42
+X2,no index,ORDER BY … LIMIT 10,client_wall,6,8.484
+X2,no index,ORDER BY … LIMIT 10,client_wall,7,8.115
+X2,B+-tree,equality (= 95000),server_exec,1,0.009
+X2,B+-tree,equality (= 95000),server_exec,2,0.007
+X2,B+-tree,equality (= 95000),server_exec,3,0.007
+X2,B+-tree,equality (= 95000),server_exec,4,0.009
+X2,B+-tree,equality (= 95000),server_exec,5,0.007
+X2,B+-tree,equality (= 95000),server_exec,6,0.007
+X2,B+-tree,equality (= 95000),server_exec,7,0.015
+X2,B+-tree,equality (= 95000),client_wall,1,0.263
+X2,B+-tree,equality (= 95000),client_wall,2,0.238
+X2,B+-tree,equality (= 95000),client_wall,3,0.242
+X2,B+-tree,equality (= 95000),client_wall,4,0.226
+X2,B+-tree,equality (= 95000),client_wall,5,0.224
+X2,B+-tree,equality (= 95000),client_wall,6,0.224
+X2,B+-tree,equality (= 95000),client_wall,7,0.216
+X2,B+-tree,range (95.0–96.0 s),server_exec,1,0.979
+X2,B+-tree,range (95.0–96.0 s),server_exec,2,0.947
+X2,B+-tree,range (95.0–96.0 s),server_exec,3,0.883
+X2,B+-tree,range (95.0–96.0 s),server_exec,4,1.041
+X2,B+-tree,range (95.0–96.0 s),server_exec,5,0.885
+X2,B+-tree,range (95.0–96.0 s),server_exec,6,0.835
+X2,B+-tree,range (95.0–96.0 s),server_exec,7,0.936
+X2,B+-tree,range (95.0–96.0 s),client_wall,1,6.951
+X2,B+-tree,range (95.0–96.0 s),client_wall,2,6.915
+X2,B+-tree,range (95.0–96.0 s),client_wall,3,5.06
+X2,B+-tree,range (95.0–96.0 s),client_wall,4,5.642
+X2,B+-tree,range (95.0–96.0 s),client_wall,5,5.518
+X2,B+-tree,range (95.0–96.0 s),client_wall,6,5.886
+X2,B+-tree,range (95.0–96.0 s),client_wall,7,5.285
+X2,B+-tree,ORDER BY … LIMIT 10,server_exec,1,0.008
+X2,B+-tree,ORDER BY … LIMIT 10,server_exec,2,0.006
+X2,B+-tree,ORDER BY … LIMIT 10,server_exec,3,0.005
+X2,B+-tree,ORDER BY … LIMIT 10,server_exec,4,0.005
+X2,B+-tree,ORDER BY … LIMIT 10,server_exec,5,0.004
+X2,B+-tree,ORDER BY … LIMIT 10,server_exec,6,0.004
+X2,B+-tree,ORDER BY … LIMIT 10,server_exec,7,0.004
+X2,B+-tree,ORDER BY … LIMIT 10,client_wall,1,0.238
+X2,B+-tree,ORDER BY … LIMIT 10,client_wall,2,0.215
+X2,B+-tree,ORDER BY … LIMIT 10,client_wall,3,0.276
+X2,B+-tree,ORDER BY … LIMIT 10,client_wall,4,0.191
+X2,B+-tree,ORDER BY … LIMIT 10,client_wall,5,0.213
+X2,B+-tree,ORDER BY … LIMIT 10,client_wall,6,0.184
+X2,B+-tree,ORDER BY … LIMIT 10,client_wall,7,0.187
+X2,hash,equality (= 95000),server_exec,1,0.011
+X2,hash,equality (= 95000),server_exec,2,0.008
+X2,hash,equality (= 95000),server_exec,3,0.008
+X2,hash,equality (= 95000),server_exec,4,0.007
+X2,hash,equality (= 95000),server_exec,5,0.009
+X2,hash,equality (= 95000),server_exec,6,0.009
+X2,hash,equality (= 95000),server_exec,7,0.009
+X2,hash,equality (= 95000),client_wall,1,0.243
+X2,hash,equality (= 95000),client_wall,2,0.23
+X2,hash,equality (= 95000),client_wall,3,0.255
+X2,hash,equality (= 95000),client_wall,4,0.245
+X2,hash,equality (= 95000),client_wall,5,0.193
+X2,hash,equality (= 95000),client_wall,6,0.42
+X2,hash,equality (= 95000),client_wall,7,0.197
+X2,hash,range (95.0–96.0 s),server_exec,1,6.403
+X2,hash,range (95.0–96.0 s),server_exec,2,6.579
+X2,hash,range (95.0–96.0 s),server_exec,3,6.351
+X2,hash,range (95.0–96.0 s),server_exec,4,6.243
+X2,hash,range (95.0–96.0 s),server_exec,5,6.244
+X2,hash,range (95.0–96.0 s),server_exec,6,6.253
+X2,hash,range (95.0–96.0 s),server_exec,7,6.245
+X2,hash,range (95.0–96.0 s),client_wall,1,12.455
+X2,hash,range (95.0–96.0 s),client_wall,2,14.282
+X2,hash,range (95.0–96.0 s),client_wall,3,12.007
+X2,hash,range (95.0–96.0 s),client_wall,4,12.654
+X2,hash,range (95.0–96.0 s),client_wall,5,13.16
+X2,hash,range (95.0–96.0 s),client_wall,6,12.182
+X2,hash,range (95.0–96.0 s),client_wall,7,14.552
+X2,hash,ORDER BY … LIMIT 10,server_exec,1,8.78
+X2,hash,ORDER BY … LIMIT 10,server_exec,2,8.908
+X2,hash,ORDER BY … LIMIT 10,server_exec,3,8.475
+X2,hash,ORDER BY … LIMIT 10,server_exec,4,8.935
+X2,hash,ORDER BY … LIMIT 10,server_exec,5,9.06
+X2,hash,ORDER BY … LIMIT 10,server_exec,6,8.818
+X2,hash,ORDER BY … LIMIT 10,server_exec,7,8.431
+X2,hash,ORDER BY … LIMIT 10,client_wall,1,7.567
+X2,hash,ORDER BY … LIMIT 10,client_wall,2,7.943
+X2,hash,ORDER BY … LIMIT 10,client_wall,3,8.245
+X2,hash,ORDER BY … LIMIT 10,client_wall,4,7.841
+X2,hash,ORDER BY … LIMIT 10,client_wall,5,7.675
+X2,hash,ORDER BY … LIMIT 10,client_wall,6,7.93
+X2,hash,ORDER BY … LIMIT 10,client_wall,7,8.232
+X3,PK only (no index starting with ts),30 s,server_exec,1,56.76
+X3,PK only (no index starting with ts),30 s,server_exec,2,56.929
+X3,PK only (no index starting with ts),30 s,server_exec,3,57.512
+X3,PK only (no index starting with ts),30 s,server_exec,4,55.876
+X3,PK only (no index starting with ts),30 s,server_exec,5,56.724
+X3,PK only (no index starting with ts),30 s,server_exec,6,61.041
+X3,PK only (no index starting with ts),30 s,server_exec,7,59.356
+X3,PK only (no index starting with ts),30 s,client_wall,1,57.156
+X3,PK only (no index starting with ts),30 s,client_wall,2,58.03
+X3,PK only (no index starting with ts),30 s,client_wall,3,58.083
+X3,PK only (no index starting with ts),30 s,client_wall,4,58.988
+X3,PK only (no index starting with ts),30 s,client_wall,5,57.804
+X3,PK only (no index starting with ts),30 s,client_wall,6,60.059
+X3,PK only (no index starting with ts),30 s,client_wall,7,57.36
+X3,PK only (no index starting with ts),10 min,server_exec,1,60.57
+X3,PK only (no index starting with ts),10 min,server_exec,2,62.213
+X3,PK only (no index starting with ts),10 min,server_exec,3,60.572
+X3,PK only (no index starting with ts),10 min,server_exec,4,62.395
+X3,PK only (no index starting with ts),10 min,server_exec,5,60.302
+X3,PK only (no index starting with ts),10 min,server_exec,6,60.168
+X3,PK only (no index starting with ts),10 min,server_exec,7,61.702
+X3,PK only (no index starting with ts),10 min,client_wall,1,63.138
+X3,PK only (no index starting with ts),10 min,client_wall,2,61.401
+X3,PK only (no index starting with ts),10 min,client_wall,3,60.989
+X3,PK only (no index starting with ts),10 min,client_wall,4,61.533
+X3,PK only (no index starting with ts),10 min,client_wall,5,61.986
+X3,PK only (no index starting with ts),10 min,client_wall,6,64.309
+X3,PK only (no index starting with ts),10 min,client_wall,7,62.525
+X3,PK only (no index starting with ts),whole race,server_exec,1,91.742
+X3,PK only (no index starting with ts),whole race,server_exec,2,89.794
+X3,PK only (no index starting with ts),whole race,server_exec,3,97.831
+X3,PK only (no index starting with ts),whole race,server_exec,4,91.207
+X3,PK only (no index starting with ts),whole race,server_exec,5,87.389
+X3,PK only (no index starting with ts),whole race,server_exec,6,89.746
+X3,PK only (no index starting with ts),whole race,server_exec,7,91.381
+X3,PK only (no index starting with ts),whole race,client_wall,1,101.068
+X3,PK only (no index starting with ts),whole race,client_wall,2,104.138
+X3,PK only (no index starting with ts),whole race,client_wall,3,100.256
+X3,PK only (no index starting with ts),whole race,client_wall,4,94.249
+X3,PK only (no index starting with ts),whole race,client_wall,5,95.556
+X3,PK only (no index starting with ts),whole race,client_wall,6,101.152
+X3,PK only (no index starting with ts),whole race,client_wall,7,101.055
+X3,B+-tree (ts),30 s,server_exec,1,0.146
+X3,B+-tree (ts),30 s,server_exec,2,0.16
+X3,B+-tree (ts),30 s,server_exec,3,0.153
+X3,B+-tree (ts),30 s,server_exec,4,0.16
+X3,B+-tree (ts),30 s,server_exec,5,0.148
+X3,B+-tree (ts),30 s,server_exec,6,0.15
+X3,B+-tree (ts),30 s,server_exec,7,0.149
+X3,B+-tree (ts),30 s,client_wall,1,0.371
+X3,B+-tree (ts),30 s,client_wall,2,0.331
+X3,B+-tree (ts),30 s,client_wall,3,0.308
+X3,B+-tree (ts),30 s,client_wall,4,0.308
+X3,B+-tree (ts),30 s,client_wall,5,0.317
+X3,B+-tree (ts),30 s,client_wall,6,0.296
+X3,B+-tree (ts),30 s,client_wall,7,0.313
+X3,B+-tree (ts),10 min,server_exec,1,2.796
+X3,B+-tree (ts),10 min,server_exec,2,2.764
+X3,B+-tree (ts),10 min,server_exec,3,2.772
+X3,B+-tree (ts),10 min,server_exec,4,2.785
+X3,B+-tree (ts),10 min,server_exec,5,2.785
+X3,B+-tree (ts),10 min,server_exec,6,2.769
+X3,B+-tree (ts),10 min,server_exec,7,2.948
+X3,B+-tree (ts),10 min,client_wall,1,2.699
+X3,B+-tree (ts),10 min,client_wall,2,2.62
+X3,B+-tree (ts),10 min,client_wall,3,2.584
+X3,B+-tree (ts),10 min,client_wall,4,2.605
+X3,B+-tree (ts),10 min,client_wall,5,2.607
+X3,B+-tree (ts),10 min,client_wall,6,2.617
+X3,B+-tree (ts),10 min,client_wall,7,2.905
+X3,B+-tree (ts),whole race,server_exec,1,13.555
+X3,B+-tree (ts),whole race,server_exec,2,13.215
+X3,B+-tree (ts),whole race,server_exec,3,13.502
+X3,B+-tree (ts),whole race,server_exec,4,13.361
+X3,B+-tree (ts),whole race,server_exec,5,13.243
+X3,B+-tree (ts),whole race,server_exec,6,13.706
+X3,B+-tree (ts),whole race,server_exec,7,13.278
+X3,B+-tree (ts),whole race,client_wall,1,12.193
+X3,B+-tree (ts),whole race,client_wall,2,12.502
+X3,B+-tree (ts),whole race,client_wall,3,12.214
+X3,B+-tree (ts),whole race,client_wall,4,12.482
+X3,B+-tree (ts),whole race,client_wall,5,12.965
+X3,B+-tree (ts),whole race,client_wall,6,12.808
+X3,B+-tree (ts),whole race,client_wall,7,12.58
+X3,"BRIN (ts), 128 pages/range",30 s,server_exec,1,0.537
+X3,"BRIN (ts), 128 pages/range",30 s,server_exec,2,0.526
+X3,"BRIN (ts), 128 pages/range",30 s,server_exec,3,0.455
+X3,"BRIN (ts), 128 pages/range",30 s,server_exec,4,0.488
+X3,"BRIN (ts), 128 pages/range",30 s,server_exec,5,0.475
+X3,"BRIN (ts), 128 pages/range",30 s,server_exec,6,0.489
+X3,"BRIN (ts), 128 pages/range",30 s,server_exec,7,0.496
+X3,"BRIN (ts), 128 pages/range",30 s,client_wall,1,0.731
+X3,"BRIN (ts), 128 pages/range",30 s,client_wall,2,0.737
+X3,"BRIN (ts), 128 pages/range",30 s,client_wall,3,0.705
+X3,"BRIN (ts), 128 pages/range",30 s,client_wall,4,0.71
+X3,"BRIN (ts), 128 pages/range",30 s,client_wall,5,0.673
+X3,"BRIN (ts), 128 pages/range",30 s,client_wall,6,0.952
+X3,"BRIN (ts), 128 pages/range",30 s,client_wall,7,0.709
+X3,"BRIN (ts), 128 pages/range",10 min,server_exec,1,2.488
+X3,"BRIN (ts), 128 pages/range",10 min,server_exec,2,2.503
+X3,"BRIN (ts), 128 pages/range",10 min,server_exec,3,2.58
+X3,"BRIN (ts), 128 pages/range",10 min,server_exec,4,2.517
+X3,"BRIN (ts), 128 pages/range",10 min,server_exec,5,2.577
+X3,"BRIN (ts), 128 pages/range",10 min,server_exec,6,2.528
+X3,"BRIN (ts), 128 pages/range",10 min,server_exec,7,2.514
+X3,"BRIN (ts), 128 pages/range",10 min,client_wall,1,2.22
+X3,"BRIN (ts), 128 pages/range",10 min,client_wall,2,2.273
+X3,"BRIN (ts), 128 pages/range",10 min,client_wall,3,2.346
+X3,"BRIN (ts), 128 pages/range",10 min,client_wall,4,2.404
+X3,"BRIN (ts), 128 pages/range",10 min,client_wall,5,2.264
+X3,"BRIN (ts), 128 pages/range",10 min,client_wall,6,2.472
+X3,"BRIN (ts), 128 pages/range",10 min,client_wall,7,2.165
+X3,"BRIN (ts), 128 pages/range",whole race,server_exec,1,11.762
+X3,"BRIN (ts), 128 pages/range",whole race,server_exec,2,11.376
+X3,"BRIN (ts), 128 pages/range",whole race,server_exec,3,11.616
+X3,"BRIN (ts), 128 pages/range",whole race,server_exec,4,11.685
+X3,"BRIN (ts), 128 pages/range",whole race,server_exec,5,11.624
+X3,"BRIN (ts), 128 pages/range",whole race,server_exec,6,11.329
+X3,"BRIN (ts), 128 pages/range",whole race,server_exec,7,11.44
+X3,"BRIN (ts), 128 pages/range",whole race,client_wall,1,10.07
+X3,"BRIN (ts), 128 pages/range",whole race,client_wall,2,9.989
+X3,"BRIN (ts), 128 pages/range",whole race,client_wall,3,10.01
+X3,"BRIN (ts), 128 pages/range",whole race,client_wall,4,10.022
+X3,"BRIN (ts), 128 pages/range",whole race,client_wall,5,9.746
+X3,"BRIN (ts), 128 pages/range",whole race,client_wall,6,10.338
+X3,"BRIN (ts), 128 pages/range",whole race,client_wall,7,10.166
+X3,"BRIN (ts), 16 pages/range",30 s,server_exec,1,0.426
+X3,"BRIN (ts), 16 pages/range",30 s,server_exec,2,0.427
+X3,"BRIN (ts), 16 pages/range",30 s,server_exec,3,0.397
+X3,"BRIN (ts), 16 pages/range",30 s,server_exec,4,0.405
+X3,"BRIN (ts), 16 pages/range",30 s,server_exec,5,0.426
+X3,"BRIN (ts), 16 pages/range",30 s,server_exec,6,0.405
+X3,"BRIN (ts), 16 pages/range",30 s,server_exec,7,0.411
+X3,"BRIN (ts), 16 pages/range",30 s,client_wall,1,0.638
+X3,"BRIN (ts), 16 pages/range",30 s,client_wall,2,0.635
+X3,"BRIN (ts), 16 pages/range",30 s,client_wall,3,0.587
+X3,"BRIN (ts), 16 pages/range",30 s,client_wall,4,0.585
+X3,"BRIN (ts), 16 pages/range",30 s,client_wall,5,0.661
+X3,"BRIN (ts), 16 pages/range",30 s,client_wall,6,0.922
+X3,"BRIN (ts), 16 pages/range",30 s,client_wall,7,0.63
+X3,"BRIN (ts), 16 pages/range",10 min,server_exec,1,2.582
+X3,"BRIN (ts), 16 pages/range",10 min,server_exec,2,2.56
+X3,"BRIN (ts), 16 pages/range",10 min,server_exec,3,2.542
+X3,"BRIN (ts), 16 pages/range",10 min,server_exec,4,2.566
+X3,"BRIN (ts), 16 pages/range",10 min,server_exec,5,2.798
+X3,"BRIN (ts), 16 pages/range",10 min,server_exec,6,2.617
+X3,"BRIN (ts), 16 pages/range",10 min,server_exec,7,2.562
+X3,"BRIN (ts), 16 pages/range",10 min,client_wall,1,2.388
+X3,"BRIN (ts), 16 pages/range",10 min,client_wall,2,2.358
+X3,"BRIN (ts), 16 pages/range",10 min,client_wall,3,2.345
+X3,"BRIN (ts), 16 pages/range",10 min,client_wall,4,2.303
+X3,"BRIN (ts), 16 pages/range",10 min,client_wall,5,2.311
+X3,"BRIN (ts), 16 pages/range",10 min,client_wall,6,2.524
+X3,"BRIN (ts), 16 pages/range",10 min,client_wall,7,2.326
+X3,"BRIN (ts), 16 pages/range",whole race,server_exec,1,11.875
+X3,"BRIN (ts), 16 pages/range",whole race,server_exec,2,11.871
+X3,"BRIN (ts), 16 pages/range",whole race,server_exec,3,11.718
+X3,"BRIN (ts), 16 pages/range",whole race,server_exec,4,11.313
+X3,"BRIN (ts), 16 pages/range",whole race,server_exec,5,11.279
+X3,"BRIN (ts), 16 pages/range",whole race,server_exec,6,16.96
+X3,"BRIN (ts), 16 pages/range",whole race,server_exec,7,12.085
+X3,"BRIN (ts), 16 pages/range",whole race,client_wall,1,10.581
+X3,"BRIN (ts), 16 pages/range",whole race,client_wall,2,10.302
+X3,"BRIN (ts), 16 pages/range",whole race,client_wall,3,10.145
+X3,"BRIN (ts), 16 pages/range",whole race,client_wall,4,10.266
+X3,"BRIN (ts), 16 pages/range",whole race,client_wall,5,10.157
+X3,"BRIN (ts), 16 pages/range",whole race,client_wall,6,10.008
+X3,"BRIN (ts), 16 pages/range",whole race,client_wall,7,9.806
+X4,no ts index,30 s,server_exec,1,94.732
+X4,no ts index,30 s,server_exec,2,92.03
+X4,no ts index,30 s,server_exec,3,96.705
+X4,no ts index,30 s,server_exec,4,101.253
+X4,no ts index,30 s,server_exec,5,95.197
+X4,no ts index,30 s,server_exec,6,95.592
+X4,no ts index,30 s,server_exec,7,94.788
+X4,no ts index,30 s,client_wall,1,99.943
+X4,no ts index,30 s,client_wall,2,98.203
+X4,no ts index,30 s,client_wall,3,101.122
+X4,no ts index,30 s,client_wall,4,106.732
+X4,no ts index,30 s,client_wall,5,103.571
+X4,no ts index,30 s,client_wall,6,98.403
+X4,no ts index,30 s,client_wall,7,94.539
+X4,no ts index,10 min,server_exec,1,88.489
+X4,no ts index,10 min,server_exec,2,86.712
+X4,no ts index,10 min,server_exec,3,89.542
+X4,no ts index,10 min,server_exec,4,89.91
+X4,no ts index,10 min,server_exec,5,89.3
+X4,no ts index,10 min,server_exec,6,88.858
+X4,no ts index,10 min,server_exec,7,92.058
+X4,no ts index,10 min,client_wall,1,106.631
+X4,no ts index,10 min,client_wall,2,101.35
+X4,no ts index,10 min,client_wall,3,95.721
+X4,no ts index,10 min,client_wall,4,99.689
+X4,no ts index,10 min,client_wall,5,95.364
+X4,no ts index,10 min,client_wall,6,99.84
+X4,no ts index,10 min,client_wall,7,101.656
+X4,no ts index,whole race,server_exec,1,101.996
+X4,no ts index,whole race,server_exec,2,95.847
+X4,no ts index,whole race,server_exec,3,103.277
+X4,no ts index,whole race,server_exec,4,100.016
+X4,no ts index,whole race,server_exec,5,103.263
+X4,no ts index,whole race,server_exec,6,100.169
+X4,no ts index,whole race,server_exec,7,95.03
+X4,no ts index,whole race,client_wall,1,100.067
+X4,no ts index,whole race,client_wall,2,102.043
+X4,no ts index,whole race,client_wall,3,101.128
+X4,no ts index,whole race,client_wall,4,100.907
+X4,no ts index,whole race,client_wall,5,103.549
+X4,no ts index,whole race,client_wall,6,103.614
+X4,no ts index,whole race,client_wall,7,110.076
+X4,B+-tree (ts),30 s,server_exec,1,0.718
+X4,B+-tree (ts),30 s,server_exec,2,0.373
+X4,B+-tree (ts),30 s,server_exec,3,0.391
+X4,B+-tree (ts),30 s,server_exec,4,0.399
+X4,B+-tree (ts),30 s,server_exec,5,0.394
+X4,B+-tree (ts),30 s,server_exec,6,0.372
+X4,B+-tree (ts),30 s,server_exec,7,0.384
+X4,B+-tree (ts),30 s,client_wall,1,0.669
+X4,B+-tree (ts),30 s,client_wall,2,0.623
+X4,B+-tree (ts),30 s,client_wall,3,0.577
+X4,B+-tree (ts),30 s,client_wall,4,0.587
+X4,B+-tree (ts),30 s,client_wall,5,0.556
+X4,B+-tree (ts),30 s,client_wall,6,0.549
+X4,B+-tree (ts),30 s,client_wall,7,0.576
+X4,B+-tree (ts),10 min,server_exec,1,20.245
+X4,B+-tree (ts),10 min,server_exec,2,20.762
+X4,B+-tree (ts),10 min,server_exec,3,20.262
+X4,B+-tree (ts),10 min,server_exec,4,20.407
+X4,B+-tree (ts),10 min,server_exec,5,20.124
+X4,B+-tree (ts),10 min,server_exec,6,19.946
+X4,B+-tree (ts),10 min,server_exec,7,19.857
+X4,B+-tree (ts),10 min,client_wall,1,20.382
+X4,B+-tree (ts),10 min,client_wall,2,20.055
+X4,B+-tree (ts),10 min,client_wall,3,23.124
+X4,B+-tree (ts),10 min,client_wall,4,20.2
+X4,B+-tree (ts),10 min,client_wall,5,19.617
+X4,B+-tree (ts),10 min,client_wall,6,20.207
+X4,B+-tree (ts),10 min,client_wall,7,21.545
+X4,B+-tree (ts),whole race,server_exec,1,96.848
+X4,B+-tree (ts),whole race,server_exec,2,86.833
+X4,B+-tree (ts),whole race,server_exec,3,86.016
+X4,B+-tree (ts),whole race,server_exec,4,89.081
+X4,B+-tree (ts),whole race,server_exec,5,74.144
+X4,B+-tree (ts),whole race,server_exec,6,80.702
+X4,B+-tree (ts),whole race,server_exec,7,76.139
+X4,B+-tree (ts),whole race,client_wall,1,82.545
+X4,B+-tree (ts),whole race,client_wall,2,83.507
+X4,B+-tree (ts),whole race,client_wall,3,83.227
+X4,B+-tree (ts),whole race,client_wall,4,83.557
+X4,B+-tree (ts),whole race,client_wall,5,101.3
+X4,B+-tree (ts),whole race,client_wall,6,78.893
+X4,B+-tree (ts),whole race,client_wall,7,74.062
+X4,"BRIN (ts), 128 pages/range",30 s,server_exec,1,83.179
+X4,"BRIN (ts), 128 pages/range",30 s,server_exec,2,84.678
+X4,"BRIN (ts), 128 pages/range",30 s,server_exec,3,85.849
+X4,"BRIN (ts), 128 pages/range",30 s,server_exec,4,87.136
+X4,"BRIN (ts), 128 pages/range",30 s,server_exec,5,80.077
+X4,"BRIN (ts), 128 pages/range",30 s,server_exec,6,82.659
+X4,"BRIN (ts), 128 pages/range",30 s,server_exec,7,83.93
+X4,"BRIN (ts), 128 pages/range",30 s,client_wall,1,87.565
+X4,"BRIN (ts), 128 pages/range",30 s,client_wall,2,88.963
+X4,"BRIN (ts), 128 pages/range",30 s,client_wall,3,92.231
+X4,"BRIN (ts), 128 pages/range",30 s,client_wall,4,87.761
+X4,"BRIN (ts), 128 pages/range",30 s,client_wall,5,95.642
+X4,"BRIN (ts), 128 pages/range",30 s,client_wall,6,93.898
+X4,"BRIN (ts), 128 pages/range",30 s,client_wall,7,97.244
+X4,"BRIN (ts), 128 pages/range",10 min,server_exec,1,88.514
+X4,"BRIN (ts), 128 pages/range",10 min,server_exec,2,90.183
+X4,"BRIN (ts), 128 pages/range",10 min,server_exec,3,83.014
+X4,"BRIN (ts), 128 pages/range",10 min,server_exec,4,86.223
+X4,"BRIN (ts), 128 pages/range",10 min,server_exec,5,86.626
+X4,"BRIN (ts), 128 pages/range",10 min,server_exec,6,87.451
+X4,"BRIN (ts), 128 pages/range",10 min,server_exec,7,85.142
+X4,"BRIN (ts), 128 pages/range",10 min,client_wall,1,92.097
+X4,"BRIN (ts), 128 pages/range",10 min,client_wall,2,103.142
+X4,"BRIN (ts), 128 pages/range",10 min,client_wall,3,90.617
+X4,"BRIN (ts), 128 pages/range",10 min,client_wall,4,102.074
+X4,"BRIN (ts), 128 pages/range",10 min,client_wall,5,94.259
+X4,"BRIN (ts), 128 pages/range",10 min,client_wall,6,97.725
+X4,"BRIN (ts), 128 pages/range",10 min,client_wall,7,96.85
+X4,"BRIN (ts), 128 pages/range",whole race,server_exec,1,91.975
+X4,"BRIN (ts), 128 pages/range",whole race,server_exec,2,90.155
+X4,"BRIN (ts), 128 pages/range",whole race,server_exec,3,87.033
+X4,"BRIN (ts), 128 pages/range",whole race,server_exec,4,94.508
+X4,"BRIN (ts), 128 pages/range",whole race,server_exec,5,92.531
+X4,"BRIN (ts), 128 pages/range",whole race,server_exec,6,88.675
+X4,"BRIN (ts), 128 pages/range",whole race,server_exec,7,92.362
+X4,"BRIN (ts), 128 pages/range",whole race,client_wall,1,93.427
+X4,"BRIN (ts), 128 pages/range",whole race,client_wall,2,92.562
+X4,"BRIN (ts), 128 pages/range",whole race,client_wall,3,97.335
+X4,"BRIN (ts), 128 pages/range",whole race,client_wall,4,98.765
+X4,"BRIN (ts), 128 pages/range",whole race,client_wall,5,105.117
+X4,"BRIN (ts), 128 pages/range",whole race,client_wall,6,96.051
+X4,"BRIN (ts), 128 pages/range",whole race,client_wall,7,91.768
+X4,"BRIN (ts), forced",30 s,server_exec,1,130.13
+X4,"BRIN (ts), forced",30 s,server_exec,2,137.259
+X4,"BRIN (ts), forced",30 s,server_exec,3,138.338
+X4,"BRIN (ts), forced",30 s,server_exec,4,134.387
+X4,"BRIN (ts), forced",30 s,server_exec,5,134.589
+X4,"BRIN (ts), forced",30 s,server_exec,6,131.455
+X4,"BRIN (ts), forced",30 s,server_exec,7,133.921
+X4,"BRIN (ts), forced",30 s,client_wall,1,131.099
+X4,"BRIN (ts), forced",30 s,client_wall,2,134.081
+X4,"BRIN (ts), forced",30 s,client_wall,3,134.143
+X4,"BRIN (ts), forced",30 s,client_wall,4,137.959
+X4,"BRIN (ts), forced",30 s,client_wall,5,132.962
+X4,"BRIN (ts), forced",30 s,client_wall,6,131.812
+X4,"BRIN (ts), forced",30 s,client_wall,7,137.843
+X4,"BRIN (ts), forced",10 min,server_exec,1,133.567
+X4,"BRIN (ts), forced",10 min,server_exec,2,131.868
+X4,"BRIN (ts), forced",10 min,server_exec,3,137.457
+X4,"BRIN (ts), forced",10 min,server_exec,4,132.995
+X4,"BRIN (ts), forced",10 min,server_exec,5,130.745
+X4,"BRIN (ts), forced",10 min,server_exec,6,128.879
+X4,"BRIN (ts), forced",10 min,server_exec,7,133.324
+X4,"BRIN (ts), forced",10 min,client_wall,1,133.452
+X4,"BRIN (ts), forced",10 min,client_wall,2,135.281
+X4,"BRIN (ts), forced",10 min,client_wall,3,127.556
+X4,"BRIN (ts), forced",10 min,client_wall,4,136.268
+X4,"BRIN (ts), forced",10 min,client_wall,5,140.459
+X4,"BRIN (ts), forced",10 min,client_wall,6,132.878
+X4,"BRIN (ts), forced",10 min,client_wall,7,136.586
+X4,"BRIN (ts), forced",whole race,server_exec,1,134.467
+X4,"BRIN (ts), forced",whole race,server_exec,2,138.736
+X4,"BRIN (ts), forced",whole race,server_exec,3,140.559
+X4,"BRIN (ts), forced",whole race,server_exec,4,141.586
+X4,"BRIN (ts), forced",whole race,server_exec,5,137.089
+X4,"BRIN (ts), forced",whole race,server_exec,6,137.441
+X4,"BRIN (ts), forced",whole race,server_exec,7,138.113
+X4,"BRIN (ts), forced",whole race,client_wall,1,133.576
+X4,"BRIN (ts), forced",whole race,client_wall,2,135.408
+X4,"BRIN (ts), forced",whole race,client_wall,3,132.891
+X4,"BRIN (ts), forced",whole race,client_wall,4,137.89
+X4,"BRIN (ts), forced",whole race,client_wall,5,137.99
+X4,"BRIN (ts), forced",whole race,client_wall,6,136.162
+X4,"BRIN (ts), forced",whole race,client_wall,7,139.0
+X5,forced: seq scan + Sort,"lap delta + 5-lap rolling avg, career",server_exec,1,12.176
+X5,forced: seq scan + Sort,"lap delta + 5-lap rolling avg, career",server_exec,2,12.277
+X5,forced: seq scan + Sort,"lap delta + 5-lap rolling avg, career",server_exec,3,12.349
+X5,forced: seq scan + Sort,"lap delta + 5-lap rolling avg, career",server_exec,4,12.335
+X5,forced: seq scan + Sort,"lap delta + 5-lap rolling avg, career",server_exec,5,12.416
+X5,forced: seq scan + Sort,"lap delta + 5-lap rolling avg, career",server_exec,6,12.24
+X5,forced: seq scan + Sort,"lap delta + 5-lap rolling avg, career",server_exec,7,12.052
+X5,forced: seq scan + Sort,"lap delta + 5-lap rolling avg, career",client_wall,1,27.268
+X5,forced: seq scan + Sort,"lap delta + 5-lap rolling avg, career",client_wall,2,22.83
+X5,forced: seq scan + Sort,"lap delta + 5-lap rolling avg, career",client_wall,3,19.328
+X5,forced: seq scan + Sort,"lap delta + 5-lap rolling avg, career",client_wall,4,19.35
+X5,forced: seq scan + Sort,"lap delta + 5-lap rolling avg, career",client_wall,5,18.829
+X5,forced: seq scan + Sort,"lap delta + 5-lap rolling avg, career",client_wall,6,18.852
+X5,forced: seq scan + Sort,"lap delta + 5-lap rolling avg, career",client_wall,7,21.081
+X5,PK only,"lap delta + 5-lap rolling avg, career",server_exec,1,10.009
+X5,PK only,"lap delta + 5-lap rolling avg, career",server_exec,2,9.726
+X5,PK only,"lap delta + 5-lap rolling avg, career",server_exec,3,10.046
+X5,PK only,"lap delta + 5-lap rolling avg, career",server_exec,4,9.735
+X5,PK only,"lap delta + 5-lap rolling avg, career",server_exec,5,9.95
+X5,PK only,"lap delta + 5-lap rolling avg, career",server_exec,6,9.789
+X5,PK only,"lap delta + 5-lap rolling avg, career",server_exec,7,9.901
+X5,PK only,"lap delta + 5-lap rolling avg, career",client_wall,1,26.133
+X5,PK only,"lap delta + 5-lap rolling avg, career",client_wall,2,23.819
+X5,PK only,"lap delta + 5-lap rolling avg, career",client_wall,3,21.666
+X5,PK only,"lap delta + 5-lap rolling avg, career",client_wall,4,18.469
+X5,PK only,"lap delta + 5-lap rolling avg, career",client_wall,5,21.61
+X5,PK only,"lap delta + 5-lap rolling avg, career",client_wall,6,20.864
+X5,PK only,"lap delta + 5-lap rolling avg, career",client_wall,7,19.039
+X5,"+ B+-tree (driverid, raceid, lap)","lap delta + 5-lap rolling avg, career",server_exec,1,7.492
+X5,"+ B+-tree (driverid, raceid, lap)","lap delta + 5-lap rolling avg, career",server_exec,2,8.07
+X5,"+ B+-tree (driverid, raceid, lap)","lap delta + 5-lap rolling avg, career",server_exec,3,7.438
+X5,"+ B+-tree (driverid, raceid, lap)","lap delta + 5-lap rolling avg, career",server_exec,4,7.669
+X5,"+ B+-tree (driverid, raceid, lap)","lap delta + 5-lap rolling avg, career",server_exec,5,7.437
+X5,"+ B+-tree (driverid, raceid, lap)","lap delta + 5-lap rolling avg, career",server_exec,6,8.055
+X5,"+ B+-tree (driverid, raceid, lap)","lap delta + 5-lap rolling avg, career",server_exec,7,7.463
+X5,"+ B+-tree (driverid, raceid, lap)","lap delta + 5-lap rolling avg, career",client_wall,1,19.243
+X5,"+ B+-tree (driverid, raceid, lap)","lap delta + 5-lap rolling avg, career",client_wall,2,23.468
+X5,"+ B+-tree (driverid, raceid, lap)","lap delta + 5-lap rolling avg, career",client_wall,3,14.97
+X5,"+ B+-tree (driverid, raceid, lap)","lap delta + 5-lap rolling avg, career",client_wall,4,15.54
+X5,"+ B+-tree (driverid, raceid, lap)","lap delta + 5-lap rolling avg, career",client_wall,5,14.263
+X5,"+ B+-tree (driverid, raceid, lap)","lap delta + 5-lap rolling avg, career",client_wall,6,14.24
+X5,"+ B+-tree (driverid, raceid, lap)","lap delta + 5-lap rolling avg, career",client_wall,7,13.913
+X5,"+ B+-tree (driverid, raceid, lap, milliseconds)","lap delta + 5-lap rolling avg, career",server_exec,1,7.019
+X5,"+ B+-tree (driverid, raceid, lap, milliseconds)","lap delta + 5-lap rolling avg, career",server_exec,2,7.61
+X5,"+ B+-tree (driverid, raceid, lap, milliseconds)","lap delta + 5-lap rolling avg, career",server_exec,3,7.046
+X5,"+ B+-tree (driverid, raceid, lap, milliseconds)","lap delta + 5-lap rolling avg, career",server_exec,4,7.529
+X5,"+ B+-tree (driverid, raceid, lap, milliseconds)","lap delta + 5-lap rolling avg, career",server_exec,5,10.19
+X5,"+ B+-tree (driverid, raceid, lap, milliseconds)","lap delta + 5-lap rolling avg, career",server_exec,6,7.424
+X5,"+ B+-tree (driverid, raceid, lap, milliseconds)","lap delta + 5-lap rolling avg, career",server_exec,7,7.077
+X5,"+ B+-tree (driverid, raceid, lap, milliseconds)","lap delta + 5-lap rolling avg, career",client_wall,1,20.532
+X5,"+ B+-tree (driverid, raceid, lap, milliseconds)","lap delta + 5-lap rolling avg, career",client_wall,2,18.049
+X5,"+ B+-tree (driverid, raceid, lap, milliseconds)","lap delta + 5-lap rolling avg, career",client_wall,3,13.65
+X5,"+ B+-tree (driverid, raceid, lap, milliseconds)","lap delta + 5-lap rolling avg, career",client_wall,4,13.101
+X5,"+ B+-tree (driverid, raceid, lap, milliseconds)","lap delta + 5-lap rolling avg, career",client_wall,5,13.223
+X5,"+ B+-tree (driverid, raceid, lap, milliseconds)","lap delta + 5-lap rolling avg, career",client_wall,6,14.705
+X5,"+ B+-tree (driverid, raceid, lap, milliseconds)","lap delta + 5-lap rolling avg, career",client_wall,7,13.665

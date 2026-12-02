@@ -9,7 +9,8 @@ wheels/
 
 # Downloaded / generated data (fetched or rebuilt by scripts, never committed)
 data/
-results/raw/
+results/raw/*
+!results/raw/runs.csv
 
 # Frontend
 node_modules/
