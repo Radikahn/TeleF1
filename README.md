@@ -15,6 +15,10 @@ It then runs controlled experiments to show how index structure, physical data o
 | X4 | Sparse (BRIN) index on time ordered vs shuffled data | Sparse indexes require sorted data |
 | X5 | Window function analytics: sort avoidance and index only scans | Query optimization and execution plans |
 
+## Report
+
+The technical report is [report/report.pdf](report/report.pdf). Its source is `report/report.md`; rebuild it with `make report`.
+
 ## Software requirements
 
 - Docker

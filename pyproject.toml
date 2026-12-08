@@ -17,3 +17,8 @@ dependencies = [
 
 [tool.uv]
 package = false
+
+[dependency-groups]
+report = [
+    "markdown-pdf>=1.15",
+]

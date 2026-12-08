@@ -5,7 +5,7 @@ DBUSER ?= f1
 
 # Targets are commands, not files. Without this, `make app` or `make bench` would do nothing
 # once app/ and bench/ directories exist ("is up to date").
-.PHONY: help up down reset psql download load sql telemetry bench charts analysis concurrency app demo example
+.PHONY: help up down reset psql download load sql telemetry bench charts analysis concurrency app demo example report
 
 
 help:  ## list targets
@@ -62,6 +62,10 @@ app/frontend/node_modules: app/frontend/bun.lock
 app: up app/frontend/node_modules  ## build and start the web app on http://localhost:8000
 	cd app/frontend && bun --bun run build
 	uv run uvicorn app.main:app --port 8000
+
+report:  ## draw the ER diagram and build report/report.pdf from report/report.md
+	uv run python report/er_diagram.py
+	uv run --group report python report/build.py
 
 demo:  ## start everything for the live demo (database, frontend, backend) and open the browser
 	./scripts/demo.sh
